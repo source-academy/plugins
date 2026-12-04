@@ -66,7 +66,7 @@ export function assert(condition: boolean, msg?: string): asserts condition {
 }
 
 /** Returns `true` if `object` is empty */
-export function isEmptyObject(object: object): object is EmptyObject {
+function isEmptyObject(object: object): object is EmptyObject {
   return Object.keys(object).length === 0;
 }
 
@@ -76,17 +76,17 @@ export function isSourceObject(x: any): x is SourceObject {
 }
 
 /** Returns `true` if `object` is `Environment` */
-export function isEnvironment(object: object): object is Environment {
+function isEnvironment(object: object): object is Environment {
   return "head" in object && "tail" in object && "name" in object;
 }
 
 /** Returns `true` if `object` is `EnvTreeNode` */
-export function isEnvTreeNode(object: object): object is EnvTreeNode {
+function isEnvTreeNode(object: object): object is EnvTreeNode {
   return "parent" in object && "children" in object;
 }
 
 /** Returns `true` if `object` is `EnvTree` */
-export function isEnvTree(object: object): object is EnvTree {
+function isEnvTree(object: object): object is EnvTree {
   return "root" in object;
 }
 
@@ -110,7 +110,7 @@ export function isProgramEnvironment(env: Env): boolean {
  * homed in it at all — not even a dead function or array, which the diagram draws greyed out
  * beside its frame, so the frame stays too.
  */
-export function isPrunableEnvironment(env: Env): boolean {
+function isPrunableEnvironment(env: Env): boolean {
   return (
     isEmptyEnvironment(env) &&
     !isProgramEnvironment(env) &&
@@ -120,7 +120,7 @@ export function isPrunableEnvironment(env: Env): boolean {
 }
 
 /** Returns `true` if `data` is an array */
-export function isArray(data: any): data is any[] {
+function isArray(data: any): data is any[] {
   return Array.isArray(data);
 }
 
@@ -134,7 +134,7 @@ export function isDataArray(data: any): data is DataArray {
 }
 
 /** Returns `true` if `x` is a Javascript function */
-export function isFunction(x: any): x is Function {
+function isFunction(x: any): x is Function {
   return x && {}.toString.call(x) === "[object Function]";
 }
 
@@ -146,7 +146,7 @@ export function isBuiltInFn(data: Data): data is BuiltInFn {
 }
 
 /** Returns `true` if `data` is a pre-defined function */
-export function isPredefinedFn(data: Data): data is PredefinedFn {
+function isPredefinedFn(data: Data): data is PredefinedFn {
   return isClosure(data) && data.predefined;
 }
 
@@ -204,17 +204,17 @@ export function isSnapshotNone(data: unknown): boolean {
 }
 
 /** Returns `true` if `data` is undefined */
-export function isUndefined(data: Data): data is undefined {
+function isUndefined(data: Data): data is undefined {
   return data === undefined;
 }
 
 /** Returns `true` if `data` is a string */
-export function isString(data: Data): data is string {
+function isString(data: Data): data is string {
   return typeof data === "string";
 }
 
 /** Returns `true` if `data` is a number */
-export function isNumber(data: Data): data is number {
+function isNumber(data: Data): data is number {
   return typeof data === "number";
 }
 
@@ -224,7 +224,7 @@ export function isUnassigned(data: Data): data is Unassigned {
 }
 
 /** Returns `true` if `data` is a boolean */
-export function isBoolean(data: Data): data is boolean {
+function isBoolean(data: Data): data is boolean {
   return typeof data === "boolean";
 }
 
@@ -587,7 +587,7 @@ export function isDummyReference(reference: ReferenceType) {
 
 /** checks if `value` is a `number` */
 /** Returns `true` if `value` is a `number` */
-export function isNumeric(value: string) {
+function isNumeric(value: string) {
   return /^-?\d+$/.test(value);
 }
 
@@ -783,21 +783,6 @@ export function setUnhoveredStyle(target: Node | Group, unhoveredAttrs: any = {}
   });
 }
 
-/**
- * Extracts the non-empty tail environment from the given environment.
- * Returns the current environment if the tail is null.
- */
-export function getNonEmptyEnv(environment: Env): Env {
-  if (isEmptyEnvironment(environment)) {
-    if (environment.tail === null) {
-      return environment;
-    }
-    return getNonEmptyEnv(environment.tail);
-  } else {
-    return environment;
-  }
-}
-
 /** Returns whether the given environments `env1` and `env2` refer to the same environment. */
 export function isEnvEqual(env1: Env, env2: Env): boolean {
   // Cannot check env references because of partial cloning of environment tree,
@@ -839,7 +824,7 @@ function findObjects(
  * Get the set of all objects in the heap of the given environment that are
  * referenced in the head.
  */
-export function getReferencedObjects(environment: Env): Set<DataArray | Closure> {
+function getReferencedObjects(environment: Env): Set<DataArray | Closure> {
   const objects = new Set<DataArray | Closure>();
   findObjects(environment, objects, Object.values(environment.head));
   return objects;
@@ -859,7 +844,7 @@ export function getUnreferencedObjects(environment: Env): Set<DataArray | Closur
  * from source frames to destination frames. Property descriptors are important for us
  * to distinguish between constants and variables.
  */
-export function copyOwnPropertyDescriptors(source: any, destination: any) {
+function copyOwnPropertyDescriptors(source: any, destination: any) {
   if (isFunction(source) || isPrimitiveData(source)) {
     return;
   }
@@ -1294,7 +1279,7 @@ export function getStashItemComponent(
 
 // Helper function to get environment ID.
 // Accounts for the hidden prelude environment and empty environments.
-export const getEnvId = (environment: Environment): string => {
+const getEnvId = (environment: Environment): string => {
   while (
     environment.tail &&
     (environment.name === "prelude" || Object.keys(environment.head).length === 0)
