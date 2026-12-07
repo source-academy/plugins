@@ -3,7 +3,7 @@ import { hostBackgroundColor } from "./hostStyle";
 import { Node } from "konva/lib/Node";
 import { Shape } from "konva/lib/Shape";
 import { Text } from "konva/lib/shapes/Text";
-import { cloneDeep, isObject } from "lodash-es";
+import { cloneDeep } from "es-toolkit";
 
 import { ArrayUnit } from "./components/ArrayUnit";
 import { Binding } from "./components/Binding";
@@ -72,7 +72,13 @@ function isEmptyObject(object: object): object is EmptyObject {
 
 /** Returns `true` if `x` is a source object, e.g. runes */
 export function isSourceObject(x: any): x is SourceObject {
-  return isObject(x) && !isFunction(x) && "toReplString" in x && isFunction(x.toReplString);
+  return (
+    typeof x === "object" &&
+    x !== null &&
+    !isFunction(x) &&
+    "toReplString" in x &&
+    isFunction(x.toReplString)
+  );
 }
 
 /** Returns `true` if `object` is `Environment` */
