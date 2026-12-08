@@ -5,7 +5,7 @@
  * what the directory says is what the plugin registers.
  */
 import type { Tab } from "@sourceacademy/common-tabs";
-import { plugins } from "@sourceacademy/plugin-directory";
+import { plugins } from "@sourceacademy/language-directory/dist/plugins.js";
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, test, vi } from "vitest";
 
