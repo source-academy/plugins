@@ -3,8 +3,8 @@ import packageJSON from "../package.json" with { type: "json" };
 import fs, { readFile, writeFile } from "fs/promises";
 import { spawn } from "child_process";
 import pathlib from "path";
-import { plugins as directoryPlugins } from "@sourceacademy/plugin-directory";
-import type { IPluginDefinition } from "@sourceacademy/plugin-directory/dist/types/IPluginDefinition.js";
+import { plugins as directoryPlugins } from "@sourceacademy/language-directory/dist/plugins.js";
+import type { IPluginDefinition } from "@sourceacademy/language-directory/dist/types/IPluginDefinition.js";
 import process from "process";
 const program = new Command();
 interface Manifest {
@@ -14,7 +14,7 @@ interface Manifest {
 const globalManifest: Record<string, Record<string, Manifest>> = {};
 const pluginDirectory: Record<string, IPluginDefinition> = {};
 
-// The side-content tab that a plugin contributes is described in @sourceacademy/plugin-directory,
+// The side-content tab that a plugin contributes is described in @sourceacademy/language-directory (its plugins),
 // not in the plugin's folder, so the generated directory takes it from there: without it, hosts
 // that read the deployed directory.json (the frontend) do not know that a plugin has a tab.
 const tabs = new Map(
