@@ -33,7 +33,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "canvas": "^3.1.0",
-    "js-slang": "^1.0.0",
+    "js-slang": "^2.0.0",
     "jsdom": "^30.0.0",
     "konva": "^10.0.0",
     "react": "^19.0.0",
