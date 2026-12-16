@@ -37,7 +37,7 @@
     "@sourceacademy/common-e-stepper": "workspace:*",
     "@sourceacademy/common-stepper": "workspace:*",
     "@sourceacademy/common-tabs": "workspace:^",
-    "@sourceacademy/conductor": "^0.8.0",
+    "@sourceacademy/conductor": "^1.0.0",
     "@sourceacademy/web-environment-diagram": "workspace:*",
     "@types/react": "^19.0.0",
     "@types/react-test-renderer": "^19.0.0",

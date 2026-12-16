@@ -35,7 +35,7 @@
     "@rollup/plugin-typescript": "^12.3.0",
     "@sourceacademy/common-data-visualizer": "workspace:*",
     "@sourceacademy/common-tabs": "workspace:^",
-    "@sourceacademy/conductor": "^0.8.0",
+    "@sourceacademy/conductor": "^1.0.0",
     "@types/react": "^19.0.0",
     "@types/react-test-renderer": "^19.0.0",
     "konva": "^10.0.0",

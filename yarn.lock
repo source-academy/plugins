@@ -2365,10 +2365,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sourceacademy/conductor@npm:^0.8.0":
-  version: 0.8.3
-  resolution: "@sourceacademy/conductor@npm:0.8.3"
-  checksum: 10c0/25a35004fd92abc3f9342c1928a6be884388d3a8465cdc26491ccf56566121dd7a68a0c305defe668dfe7b96eebe61e93059631f80a92e0d9a4dc2775090f3e5
+"@sourceacademy/conductor@npm:^1.0.0":
+  version: 1.0.0
+  resolution: "@sourceacademy/conductor@npm:1.0.0"
+  checksum: 10c0/6dce1a2b289c78810f3e39f072af06829deaebd2042fc45ee6aa5c9c4cab6e308c316c6ab797ac7f37d4122a85ed067f3bc466e8f9dc3a4897f013260d78baca
   languageName: node
   linkType: hard
 
@@ -2387,13 +2387,13 @@ __metadata:
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-autocomplete": "npm:^0.0.3"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
     typescript: "npm:^6.0.3"
     vitest: "npm:^5.0.0"
   peerDependencies:
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
   languageName: unknown
   linkType: soft
 
@@ -2405,7 +2405,7 @@ __metadata:
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-cse-machine": "workspace:*"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@vitest/coverage-istanbul": "npm:^5.0.0"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
@@ -2413,7 +2413,7 @@ __metadata:
     vitest: "npm:^5.0.0"
   peerDependencies:
     "@sourceacademy/common-cse-machine": ">=0.6.2"
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
   languageName: unknown
   linkType: soft
 
@@ -2425,7 +2425,7 @@ __metadata:
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-data-visualizer": "workspace:*"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@types/jest": "npm:^30.0.0"
     jest: "npm:^30.4.2"
     rollup: "npm:^4.60.2"
@@ -2433,7 +2433,7 @@ __metadata:
     tslib: "npm:^2.8.1"
     typescript: "npm:^6.0.3"
   peerDependencies:
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
   languageName: unknown
   linkType: soft
 
@@ -2446,7 +2446,7 @@ __metadata:
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-e-stepper": "workspace:*"
     "@sourceacademy/common-stepper": "workspace:*"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@sourceacademy/runner-stepper": "workspace:*"
     "@types/jest": "npm:^30.0.0"
     jest: "npm:^30.4.2"
@@ -2457,7 +2457,7 @@ __metadata:
   peerDependencies:
     "@sourceacademy/common-e-stepper": ">=0.0.0"
     "@sourceacademy/common-stepper": ">=0.1.1"
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
     "@sourceacademy/runner-stepper": ">=0.1.1"
   languageName: unknown
   linkType: soft
@@ -2470,13 +2470,13 @@ __metadata:
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-editor-commands": "npm:^0.0.2"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
     typescript: "npm:^6.0.3"
     vitest: "npm:^5.0.0"
   peerDependencies:
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
   languageName: unknown
   linkType: soft
 
@@ -2488,7 +2488,7 @@ __metadata:
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-module-loader": "workspace:*"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@sourceacademy/runner-remote-execution": "workspace:*"
     "@vitest/coverage-istanbul": "npm:^5.0.0"
     rollup: "npm:^4.60.2"
@@ -2496,7 +2496,7 @@ __metadata:
     typescript: "npm:^6.0.3"
     vitest: "npm:^5.0.0"
   peerDependencies:
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
   languageName: unknown
   linkType: soft
 
@@ -2508,7 +2508,7 @@ __metadata:
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-test": "workspace:*"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@vitest/coverage-istanbul": "npm:^5.0.0"
     py-slang: "github:proto-aiken-13/py-slang#branch-ev3-engine"
     rollup: "npm:^4.60.2"
@@ -2516,7 +2516,7 @@ __metadata:
     typescript: "npm:^6.0.3"
     vitest: "npm:^5.0.0"
   peerDependencies:
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
   languageName: unknown
   linkType: soft
 
@@ -2528,7 +2528,7 @@ __metadata:
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-stepper": "workspace:*"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@types/jest": "npm:^30.0.0"
     jest: "npm:^30.4.2"
     rollup: "npm:^4.60.2"
@@ -2536,7 +2536,7 @@ __metadata:
     tslib: "npm:^2.8.1"
     typescript: "npm:^6.0.3"
   peerDependencies:
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
   languageName: unknown
   linkType: soft
 
@@ -2548,7 +2548,7 @@ __metadata:
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-test": "workspace:*"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@sourceacademy/runner-remote-execution": "workspace:*"
     "@vitest/coverage-istanbul": "npm:^4.1.9"
     py-slang: "github:proto-aiken-13/py-slang#branch-ev3-engine"
@@ -2557,7 +2557,7 @@ __metadata:
     typescript: "npm:^6.0.3"
     vitest: "npm:^4.1.9"
   peerDependencies:
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
   languageName: unknown
   linkType: soft
 
@@ -2577,13 +2577,13 @@ __metadata:
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-autocomplete": "npm:^0.0.3"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
     typescript: "npm:^6.0.3"
     vitest: "npm:^5.0.0"
   peerDependencies:
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
   languageName: unknown
   linkType: soft
 
@@ -2600,7 +2600,7 @@ __metadata:
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-cse-machine": "workspace:*"
     "@sourceacademy/common-tabs": "workspace:^"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@sourceacademy/web-environment-diagram": "workspace:*"
     "@testing-library/dom": "npm:^10.4.1"
     "@testing-library/react": "npm:^16.3.2"
@@ -2620,7 +2620,7 @@ __metadata:
     "@blueprintjs/core": ">=5"
     "@sourceacademy/common-cse-machine": ">=0.6.2"
     "@sourceacademy/common-tabs": ">=0.2.0"
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
     konva: ">=9"
     react: ">=18"
     react-dom: ">=18"
@@ -2641,7 +2641,7 @@ __metadata:
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-data-visualizer": "workspace:*"
     "@sourceacademy/common-tabs": "workspace:^"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@types/react": "npm:^19.0.0"
     "@types/react-test-renderer": "npm:^19.0.0"
     konva: "npm:^10.0.0"
@@ -2676,7 +2676,7 @@ __metadata:
     "@sourceacademy/common-e-stepper": "workspace:*"
     "@sourceacademy/common-stepper": "workspace:*"
     "@sourceacademy/common-tabs": "workspace:^"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@sourceacademy/web-environment-diagram": "workspace:*"
     "@types/react": "npm:^19.0.0"
     "@types/react-test-renderer": "npm:^19.0.0"
@@ -2707,13 +2707,13 @@ __metadata:
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-editor-commands": "npm:^0.0.2"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
     typescript: "npm:^6.0.3"
     vitest: "npm:^5.0.0"
   peerDependencies:
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
   languageName: unknown
   linkType: soft
 
@@ -2762,13 +2762,13 @@ __metadata:
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-module-loader": "workspace:*"
     "@sourceacademy/common-tabs": "workspace:^"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
     typescript: "npm:^6.0.3"
     vitest: "npm:^5.0.0"
   peerDependencies:
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
   languageName: unknown
   linkType: soft
 
@@ -2785,7 +2785,7 @@ __metadata:
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-stepper": "workspace:*"
     "@sourceacademy/common-tabs": "workspace:^"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@types/react": "npm:^19.0.0"
     "@types/react-test-renderer": "npm:^19.0.0"
     classnames: "npm:^2.3.2"
@@ -2812,7 +2812,7 @@ __metadata:
     "@rollup/plugin-typescript": "npm:^12.3.0"
     "@sourceacademy/common-tabs": "workspace:^"
     "@sourceacademy/common-test": "workspace:*"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@types/react": "npm:^19.2.17"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
@@ -2820,7 +2820,7 @@ __metadata:
     vitest: "npm:^4.1.9"
   peerDependencies:
     "@sourceacademy/common-tabs": ^0.2.1
-    "@sourceacademy/conductor": ^0.8.0
+    "@sourceacademy/conductor": ^1.0.0
     react: ^19
     react-dom: ^19
   languageName: unknown
@@ -6923,7 +6923,7 @@ __metadata:
   resolution: "plugins@workspace:."
   dependencies:
     "@changesets/cli": "npm:^3.0.0"
-    "@sourceacademy/conductor": "npm:^0.8.0"
+    "@sourceacademy/conductor": "npm:^1.0.0"
     "@sourceacademy/language-directory": "https://github.com/source-academy/language-directory.git#0.1.0"
     "@types/node": "npm:^24"
     "@vitest/coverage-istanbul": "npm:^5.0.0"
