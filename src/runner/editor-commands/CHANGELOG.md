@@ -1,5 +1,12 @@
 # @sourceacademy/runner-editor-commands
 
+## 0.0.2
+
+### Patch Changes
+
+- Updated dependencies [d3cfd3a]
+  - @sourceacademy/common-editor-commands@0.0.2
+
 ## 0.0.1
 
 ### Patch Changes

@@ -2282,7 +2282,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@sourceacademy/common-editor-commands@npm:^0.0.1, @sourceacademy/common-editor-commands@workspace:src/common/editor-commands":
+"@sourceacademy/common-editor-commands@npm:^0.0.2, @sourceacademy/common-editor-commands@workspace:src/common/editor-commands":
   version: 0.0.0-use.local
   resolution: "@sourceacademy/common-editor-commands@workspace:src/common/editor-commands"
   dependencies:
@@ -2469,7 +2469,7 @@ __metadata:
     "@rollup/plugin-node-resolve": "npm:^16.0.3"
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
-    "@sourceacademy/common-editor-commands": "npm:^0.0.1"
+    "@sourceacademy/common-editor-commands": "npm:^0.0.2"
     "@sourceacademy/conductor": "npm:^0.8.0"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
@@ -2706,7 +2706,7 @@ __metadata:
     "@rollup/plugin-node-resolve": "npm:^16.0.3"
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
-    "@sourceacademy/common-editor-commands": "npm:^0.0.1"
+    "@sourceacademy/common-editor-commands": "npm:^0.0.2"
     "@sourceacademy/conductor": "npm:^0.8.0"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
