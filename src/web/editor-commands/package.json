@@ -1,7 +1,7 @@
 {
   "name": "@sourceacademy/web-editor-commands",
   "version": "0.1.0",
-  "packageManager": "yarn@4.18.1",
+  "packageManager": "yarn@4.19.0",
   "description": "The web plugin for the Source Academy editor commands",
   "scripts": {
     "build": "rollup -c",
