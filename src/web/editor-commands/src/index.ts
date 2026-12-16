@@ -80,7 +80,11 @@ export class EditorCommandsWebPlugin implements IPlugin {
   ) {
     this.__channel = channel;
     this.__channel.subscribe((message: EditorCommandsMessage) => {
-      if (message.type === "commands" && message.version === EDITOR_COMMANDS_PROTOCOL_VERSION) {
+      if (
+        message.type === "commands" &&
+        message.version === EDITOR_COMMANDS_PROTOCOL_VERSION &&
+        Array.isArray(message.commands)
+      ) {
         this.__commands = message.commands.filter(command => command.keys.every(isValidKey));
         this.onCommands(this.__commands);
       }

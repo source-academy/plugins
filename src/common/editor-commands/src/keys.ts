@@ -9,8 +9,10 @@ export type BindKey = {
 /**
  * Whether `key` is in the editor-neutral form: modifiers, then one key, joined by `-`. The
  * modifiers are `Mod` (Control, or Command on a Mac), `Shift` and `Alt`, in that order, each at
- * most once, and a key is a letter, a digit, or the name of a key such as `Enter`. At least one
- * modifier is needed, so that a command cannot take a key that types a character.
+ * most once, and a key is a letter, a digit, or the name of a key such as `Enter`.
+ *
+ * A letter or a digit needs `Mod`: with `Shift` or `Alt` alone it still types a character (a capital
+ * letter, a punctuation mark, or what Option types on a Mac), and a command must not take that.
  */
 export function isValidKey(key: string): boolean {
   const parts = key.split("-");
@@ -23,7 +25,7 @@ export function isValidKey(key: string): boolean {
     if (index <= last) return false;
     last = index;
   }
-  return true;
+  return !/^[A-Z0-9]$/.test(name) || parts.includes("Mod");
 }
 
 /**

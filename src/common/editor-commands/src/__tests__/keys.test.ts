@@ -3,7 +3,7 @@ import { describe, expect, test } from "vitest";
 import { analysisCommands, isValidKey, toBindKey } from "..";
 
 describe("keys", () => {
-  test.each(["Mod-B", "Mod-Shift-H", "Mod-Alt-Enter", "Mod-Shift-Alt-F5", "Alt-1"])(
+  test.each(["Mod-B", "Mod-Shift-H", "Mod-Alt-Enter", "Mod-Shift-Alt-F5", "Alt-Enter", "Shift-F5"])(
     "%s is valid",
     key => {
       expect(isValidKey(key)).toBe(true);
@@ -12,6 +12,10 @@ describe("keys", () => {
 
   test.each([
     ["no modifier", "B"],
+    ["Shift types a capital letter", "Shift-A"],
+    ["Shift types punctuation", "Shift-1"],
+    ["Alt types a character on a Mac", "Alt-1"],
+    ["Shift and Alt only", "Shift-Alt-B"],
     ["empty", ""],
     ["no key", "Mod-"],
     ["lower case key", "Mod-b"],
@@ -26,7 +30,7 @@ describe("keys", () => {
 
   test("Mod is Control on Windows and Linux and Command on a Mac", () => {
     expect(toBindKey("Mod-Shift-H")).toEqual({ win: "Ctrl-Shift-H", mac: "Command-Shift-H" });
-    expect(toBindKey("Alt-1")).toEqual({ win: "Alt-1", mac: "Alt-1" });
+    expect(toBindKey("Alt-Enter")).toEqual({ win: "Alt-Enter", mac: "Alt-Enter" });
   });
 
   test("a key that is not valid is refused", () => {

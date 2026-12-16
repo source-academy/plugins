@@ -50,11 +50,10 @@ const shout: EditorCommandDescriptor = {
   keys: ["Mod-Shift-U"],
 };
 
-// The base class declares the commands inside super(), before a subclass's fields are set.
-let declaring: EditorCommandDescriptor[] = [];
-
 class TestRunner extends BaseEditorCommandsRunnerPlugin {
   runs: string[] = [];
+  // A field of the subclass, as a language's runner would have it.
+  private readonly offered: EditorCommandDescriptor[];
   private readonly effects: (id: string) => EditorCommandEffect[] | Promise<EditorCommandEffect[]>;
 
   constructor(
@@ -62,13 +61,13 @@ class TestRunner extends BaseEditorCommandsRunnerPlugin {
     offered: EditorCommandDescriptor[],
     effects: (id: string) => EditorCommandEffect[] | Promise<EditorCommandEffect[]>,
   ) {
-    declaring = offered;
     super(conduit, [channel]);
+    this.offered = offered;
     this.effects = effects;
   }
 
   get commands(): EditorCommandDescriptor[] {
-    return declaring;
+    return this.offered;
   }
 
   run(commandId: string) {
@@ -93,6 +92,7 @@ describe("editor commands", () => {
     const web = new TestWeb(conduit, [webEnd]);
     expect(web.commands).toBeUndefined();
     new TestRunner(runnerEnd, [shout], () => []);
+    await flush();
     expect(web.commands).toEqual([shout]);
 
     const [runnerEnd2, webEnd2] = channelPair();
@@ -100,7 +100,9 @@ describe("editor commands", () => {
     const web2 = new TestWeb(conduit, [webEnd2]);
     await flush();
     expect(web2.commands).toEqual([shout]);
-    expect(web2.announced).toEqual([[shout]]);
+    // Told when the runner declares, and again when it answers the host's hello.
+    expect(web2.announced.length).toBeGreaterThan(0);
+    expect(web2.announced.every(commands => commands.length === 1)).toBe(true);
   });
 
   test("an evaluator without the runner plugin offers nothing", () => {
@@ -185,6 +187,14 @@ describe("editor commands", () => {
     new TestRunner(runnerEnd, [shout, { ...shout, id: "bad", keys: ["U"] }], () => []);
     await flush();
     expect(web.commands).toEqual([shout]);
+  });
+
+  test("a declaration without a list of commands is ignored", async () => {
+    const [runnerEnd, webEnd] = channelPair();
+    const web = new TestWeb(conduit, [webEnd]);
+    runnerEnd.send({ type: "commands", version: 1, commands: undefined as never });
+    await flush();
+    expect(web.commands).toBeUndefined();
   });
 
   test("commands of another version of the protocol are ignored", () => {

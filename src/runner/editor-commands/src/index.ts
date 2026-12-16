@@ -59,8 +59,9 @@ export abstract class BaseEditorCommandsRunnerPlugin implements IPlugin {
         void this.__answer(message);
       }
     });
-    // Without waiting to be asked: the web plugin may attach before or after this one.
-    this.__declare();
+    // Without waiting to be asked: the web plugin may attach before or after this one. Not at once:
+    // `commands` may read a field that the subclass sets after this constructor.
+    queueMicrotask(() => this.__declare());
   }
 
   private __declare(): void {
