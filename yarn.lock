@@ -2458,7 +2458,7 @@ __metadata:
     "@sourceacademy/common-e-stepper": ">=0.0.0"
     "@sourceacademy/common-stepper": ">=0.1.1"
     "@sourceacademy/conductor": ^1.0.0
-    "@sourceacademy/runner-stepper": ">=0.1.1"
+    "@sourceacademy/runner-stepper": ">=0.2.0"
   languageName: unknown
   linkType: soft
 

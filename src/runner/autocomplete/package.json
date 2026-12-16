@@ -1,6 +1,6 @@
 {
   "name": "@sourceacademy/runner-autocomplete",
-  "version": "0.0.4",
+  "version": "0.1.0",
   "packageManager": "yarn@4.18.1",
   "description": "The runner plugin for the Conductor autocomplete framework",
   "scripts": {

@@ -1,5 +1,11 @@
 # @sourceacademy/runner-stepper
 
+## 0.2.0
+
+### Minor Changes
+
+- ddd9432: Require Conductor 1.0. The runner and the host must use it together: a connection between Conductor 0.8 and 1.0 is refused.
+
 ## 0.1.1
 
 ### Patch Changes

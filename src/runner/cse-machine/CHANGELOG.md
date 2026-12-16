@@ -1,5 +1,11 @@
 # @sourceacademy/runner-cse-machine
 
+## 4.0.0
+
+### Major Changes
+
+- ddd9432: Require Conductor 1.0. The runner and the host must use it together: a connection between Conductor 0.8 and 1.0 is refused.
+
 ## 3.1.1
 
 ### Patch Changes
