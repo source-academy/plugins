@@ -38,6 +38,14 @@ export type EditorCommandDescriptor = {
    * the evaluator answers.
    */
   opensPage?: boolean;
+  /**
+   * True for a command whose effects can include `openDocumentation`, which is the case for a
+   * command that brings a learner to the documentation of a name of the language. The host opens
+   * the tab ahead (see `opensPage`) only if the name under the cursor has a page of the language's
+   * documentation, so that a command that usually does something else (move the cursor to a
+   * declaration) does not flash an empty tab.
+   */
+  opensDocumentation?: boolean;
 };
 
 export type EditorCommandEffect =
@@ -48,7 +56,13 @@ export type EditorCommandEffect =
   /** Mark the ranges, until the learner edits the code or the cursor moves. */
   | { type: "highlight"; ranges: EditorRange[] }
   /** Open a page in a new tab. */
-  | { type: "openUrl"; url: string };
+  | { type: "openUrl"; url: string }
+  /**
+   * Open the documentation of the language in a new tab: at the entry for `name` (a name of the
+   * language's library), or at the start of the documentation if there is none. The host knows
+   * where the documentation is (the language directory says), so an evaluator need not.
+   */
+  | { type: "openDocumentation"; name?: string };
 
 /** What the host sends to run a command. */
 export type EditorCommandRequest = {
