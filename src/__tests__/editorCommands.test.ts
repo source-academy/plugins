@@ -122,6 +122,20 @@ describe("editor commands", () => {
     expect(runner.runs).toEqual(["shout"]);
   });
 
+  test("the effects to open the documentation, and a command that declares it, arrive as they were sent", async () => {
+    const [runnerEnd, webEnd] = channelPair();
+    const web = new TestWeb(conduit, [webEnd]);
+    const bring: EditorCommandDescriptor = { ...shout, id: "bring", opensDocumentation: true };
+    const effects: EditorCommandEffect[] = [
+      { type: "openDocumentation", name: "display" },
+      { type: "openDocumentation" },
+    ];
+    new TestRunner(runnerEnd, [bring], () => effects);
+    await flush();
+    expect(web.commands).toEqual([bring]);
+    await expect(web.run("bring", "code", cursor)).resolves.toEqual(effects);
+  });
+
   test("the runner is given the code, the cursor and the selection", async () => {
     const [runnerEnd, webEnd] = channelPair();
     const web = new TestWeb(conduit, [webEnd]);
