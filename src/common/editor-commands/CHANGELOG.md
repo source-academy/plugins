@@ -1,5 +1,11 @@
 # @sourceacademy/common-editor-commands
 
+## 0.0.2
+
+### Patch Changes
+
+- d3cfd3a: A new effect, `openDocumentation`, which opens the documentation of the language at the entry for a name (the host knows where it is), and a descriptor flag, `opensDocumentation`, so that the host opens the tab ahead only for a name that has a page.
+
 ## 0.0.1
 
 ### Patch Changes
