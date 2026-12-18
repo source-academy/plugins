@@ -29,6 +29,7 @@ import type { Environment } from "../../CseRenderTypes";
 import type { Control, Stash } from "../../CseRenderTypes";
 import type { Continuation } from "../../utils/continuation";
 import { ArrowFromFn } from "../arrows/ArrowFromFn";
+import { arrowSelection } from "../arrows/ArrowSelection";
 import { Binding } from "../Binding";
 import { Frame } from "../Frame";
 import { Value } from "./Value";
@@ -148,6 +149,9 @@ export class ContValue extends Value implements IHoverable {
   }
 
   setArrowSourceNormalStyle(): void {
+    if (arrowSelection.isEndpointSelected(this)) {
+      return;
+    }
     const strokeColor = this.isLive() ? defaultStrokeColor() : fadedStrokeColor();
     (this.ref.current?.getChildren() ?? []).forEach((shape: any) => {
       if (shape.attrs?.stroke) {

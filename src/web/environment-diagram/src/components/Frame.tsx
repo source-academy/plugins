@@ -24,6 +24,7 @@ import {
 } from "../CseMachineUtils";
 import { isContinuation } from "../utils/continuation";
 import { ArrowFromFrame } from "./arrows/ArrowFromFrame";
+import { arrowSelection } from "./arrows/ArrowSelection";
 import { GenericArrow } from "./arrows/GenericArrow";
 import { Binding } from "./Binding";
 import { Level } from "./Level";
@@ -442,6 +443,9 @@ export class Frame extends Visible implements IHoverable {
   }
 
   setArrowSourceNormalStyle(): void {
+    if (arrowSelection.isEndpointSelected(this)) {
+      return;
+    }
     this.rectRef.current?.stroke(this.boxStroke());
     this.name.setArrowSourceNormalStyle();
   }
