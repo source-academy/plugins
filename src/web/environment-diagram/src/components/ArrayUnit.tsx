@@ -15,6 +15,7 @@ import {
   hoverBackgroundColor,
 } from "../CseMachineUtils";
 import { ArrowFromArrayUnit } from "./arrows/ArrowFromArrayUnit";
+import { arrowSelection } from "./arrows/ArrowSelection";
 import { GenericArrow } from "./arrows/GenericArrow";
 import { RoundedRect } from "./shapes/RoundedRect";
 import { defaultOptions } from "./Text";
@@ -78,6 +79,9 @@ export class ArrayUnit extends Visible {
   }
 
   setArrowSourceNormalStyle(): void {
+    if (arrowSelection.isEndpointSelected(this) || arrowSelection.isEndpointSelected(this.parent)) {
+      return;
+    }
     this.ref.current?.stroke(
       this.parent.isReferenced() && this.parent.isEnclosingFrameLive()
         ? defaultStrokeColor()

@@ -23,6 +23,7 @@ import {
 } from "../../CseMachineUtils";
 import { ArrowFromFn } from "../arrows/ArrowFromFn";
 import { ArrowFromFnTooltip } from "../arrows/ArrowFromFnTooltip";
+import { arrowSelection } from "../arrows/ArrowSelection";
 import { Binding } from "../Binding";
 import { FunctionTooltipLabels, Value } from "./Value";
 
@@ -206,6 +207,9 @@ export class GlobalFnValue extends Value implements IHoverable {
   }
 
   setArrowSourceNormalStyle(): void {
+    if (arrowSelection.isEndpointSelected(this)) {
+      return;
+    }
     const strokeColor = this.isReferenced() ? defaultStrokeColor() : fadedStrokeColor();
     (this.ref.current?.getChildren() ?? []).forEach((shape: any) => {
       if (shape.attrs?.stroke) {

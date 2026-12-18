@@ -26,6 +26,7 @@ import {
 } from "../CseMachineUtils";
 import { isContinuation } from "../utils/continuation";
 import { ArrowFromStashItemComponent } from "./arrows/ArrowFromStashItemComponent";
+import { arrowSelection } from "./arrows/ArrowSelection";
 import { ArrayValue } from "./values/ArrayValue";
 import { ContValue } from "./values/ContValue";
 import { Visible } from "./Visible";
@@ -112,6 +113,9 @@ export class StashItemComponent extends Visible implements IHoverable {
   }
 
   setArrowSourceNormalStyle(): void {
+    if (arrowSelection.isEndpointSelected(this)) {
+      return;
+    }
     this.tag?.stroke(isStashItemInDanger(this.index) ? defaultDangerColor() : defaultStrokeColor());
     this.secItem?.fill(defaultTextColor());
   }
