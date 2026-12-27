@@ -9,7 +9,7 @@
     },
     {
       "description": "Node is one version for every repository, decided on the documentation site (Node.js version); the types follow it.",
-      "matchPackageNames": ["@types/node"],
+      "matchDepNames": ["node", "@types/node"],
       "allowedVersions": "<25"
     }
   ]
