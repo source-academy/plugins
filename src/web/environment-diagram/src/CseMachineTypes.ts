@@ -87,7 +87,7 @@ export type PredefinedFn = Omit<Closure, "predefined"> & { predefined: true };
  * function, but has the extra `environment` property as it should be drawn next to the frame
  * in which `stream` is called.
  *
- * TODO: remove this and all other `StreamFn` code if `stream` becomes a pre-defined function
+ * TODO(#276): remove this and all other `StreamFn` code if `stream` becomes a pre-defined function
  */
 export type StreamFn = (() => [any, StreamFn] | null) & {
   environment: Env;

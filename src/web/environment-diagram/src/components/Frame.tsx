@@ -167,7 +167,7 @@ export class Frame extends Visible implements IHoverable {
     // get values that are unreferenced, which will used to created dummy bindings
     const unreferencedValues = [...getUnreferencedObjects(this.environment)];
 
-    // TODO: find out why values are not added to heap on the correct order in JS Slang
+    // TODO(#281): find out why values are not added to heap on the correct order in JS Slang
     // For now, sorting is a good workaround since id also increases in insertion order
     unreferencedValues.sort((v1, v2) => Number(v1.id) - Number(v2.id));
 
@@ -217,10 +217,10 @@ export class Frame extends Visible implements IHoverable {
       let bindingTextWidth = getTextWidth(
         key + (constant ? Config.ConstantColon : Config.VariableColon),
       );
-      // TODO: Check if key + colon size exceed default frame width
+      // TODO(#282): Check if key + colon size exceed default frame width
       if (isUnassigned(data.value)) {
         bindingTextWidth += Config.TextPaddingX + getTextWidth(Config.UnassignedData);
-        // TODO: Check if unassigned text size exceed default frame width
+        // TODO(#282): Check if unassigned text size exceed default frame width
       } else if (isPrimitiveData(data.value)) {
         bindingTextWidth +=
           Config.TextPaddingX +
@@ -229,7 +229,7 @@ export class Frame extends Visible implements IHoverable {
               ? data.value.toReplString()
               : JSON.stringify(data.value) || String(data.value),
           );
-        // TODO: Check if primitive value size exceed default frame width
+        // TODO(#282): Check if primitive value size exceed default frame width
       }
       // To replace later
       this._width = Math.max(this._width, bindingTextWidth + Config.FramePaddingX * 2);
