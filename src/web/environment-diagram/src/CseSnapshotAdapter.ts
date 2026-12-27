@@ -21,9 +21,8 @@ import { Config } from "./CseMachineConfig";
 import type { Control, Stash } from "./CseRenderTypes";
 import { type Environment, EnvTree, Heap } from "./CseRenderTypes";
 
-// Global counter so every fake closure gets a unique id regardless of which env it was defined in.
-// Layout.values memoizes FnValues by closure.id, so two closures with the same id would share
-// one circle — using a counter prevents that collision.
+// Counter for a unique id per fake closure: Layout.values memoizes FnValues by closure.id, so two closures with the
+// same id would share one circle.
 let _closureSeq = 0;
 
 // Minimal stub AST node — getParamsText/getBodyText read .functionName, .bodySource and
@@ -48,14 +47,10 @@ function toJsValue(
   const label = v.label.toLowerCase();
 
   if (label === "int" || label === "number") {
-    // `Number` rather than `parseFloat`, and no NaN fallback: the three non-finite values are
-    // real Source values a student can produce and see bound in a frame — `NaN` and `Infinity`
-    // are predeclared globals. `parseFloat('NaN')` is NaN, which the old `isNaN(n) ? 0` turned
-    // into 0; `parseFloat` also stops at the first non-numeric character, so a displayValue of
-    // 'Infinity' parsed fine but anything it could not read became 0 too.
-    //
-    // Guarding on the exact spellings keeps the fallback for a genuinely unparseable
-    // displayValue, rather than silently rendering it as a number.
+    // `Number` rather than `parseFloat`, with no NaN fallback: `NaN` and `Infinity` are real Source values a student can
+    // see bound in a frame. `parseFloat('NaN')` is NaN, and `parseFloat` stops at the first non-numeric character.
+    // Guarding on the exact spellings keeps the fallback for a displayValue that is genuinely unparseable, instead of
+    // rendering it as a number.
     if (v.displayValue === "NaN") {
       return NaN;
     }
@@ -69,9 +64,8 @@ function toJsValue(
     return Number.isNaN(n) ? 0 : n;
   }
   if (label === "float" || label === "complex") {
-    // Return a source object so PrimitiveValue uses toReplString() instead of String(value).
-    // For float: preserves the ".0" suffix (String(3) drops it).
-    // For complex: avoids wrapping the value in quotes (it's not a string).
+    // A source object, so PrimitiveValue uses toReplString() instead of String(value): that keeps the ".0" of a float
+    // and does not wrap a complex in quotes.
     return { toReplString: () => v.displayValue };
   }
   if (label === "bool" || label === "boolean") {
@@ -87,10 +81,9 @@ function toJsValue(
     return null;
   }
   if (label === "nonetype" || label === "none" || label === "null") {
-    // Return a source object so PrimitiveValue/Text use toReplString() instead of
-    // String(value) or the empty-list ArrayNullUnit visual, both of which render JS `null`
-    // as "null" rather than Python's `None`. In a list's box, though, it is drawn like the
-    // empty list, as a slash (`isNone`; see isSnapshotNone).
+    // A source object, so PrimitiveValue/Text use toReplString() instead of String(value) or the empty-list ArrayNullUnit
+    // visual, which render JS `null` as "null" rather than Python's `None`. In a list's box it is drawn like the empty
+    // list, as a slash (`isNone`; see isSnapshotNone).
     return { toReplString: () => v.displayValue, isNone: true };
   }
   if (label === "undefined") {
@@ -114,7 +107,6 @@ function toJsValue(
       return listCache.get(arrayId);
     }
 
-    // Build a real JS array with own `id` and `environment` so isDataArray() passes.
     const builtins = new Map<unknown, unknown>();
     const arr: any = elements.map((el: CseSerializedValue) =>
       inList(
@@ -138,7 +130,6 @@ function toJsValue(
       listCache.set(arrayId, arr);
     }
 
-    // Register with the defining env's heap so the CSE visualizer draws the array box.
     if ((arr as any).environment) {
       (arr as any).environment.heap.add(arr);
     }
@@ -158,10 +149,9 @@ function toJsValue(
       return listCache.get(listId);
     }
 
-    // Build a real JS array — isDataArray() checks Array.isArray + own 'id' + own 'environment'.
-    // It is cached before its elements are converted, so a list that contains itself
-    // (`xs[0] = xs`, which py-slang sends as a back reference: the same id, no elements) has
-    // itself as that element.
+    // isDataArray() checks Array.isArray plus own 'id' and 'environment'. The array is cached before its elements are
+    // converted, so a list that contains itself (`xs[0] = xs`, which py-slang sends as a back reference: the same id,
+    // no elements) has itself as that element.
     const arr: any = [];
     arr.id = `list_${listId}`;
     arr.environment = envMap.get(envId) ?? null;
@@ -184,17 +174,13 @@ function toJsValue(
 
   if (/closure|function|lambda|method/.test(label)) {
     const meta = v.metadata as any;
-    // `meta` is a CseFunctionMetadata (common-cse-machine).
     const closureFrameId: string | undefined = meta?.closureFrameId;
 
     if (meta?.builtin === true || !closureFrameId) {
-      // Built-ins (e.g. Python's `abs`, `print`) have no defining Python frame — py-slang
-      // sends no closureFrameId for them. Without this branch they fell through to the
-      // generic string fallback below, and StashItemComponent's `typeof val === 'string'`
-      // check then wrapped the bare name in quotes as if it were a Python string value
-      // (issue #302). Render as a plain JS function instead: isBuiltInFn() (no 'environment'
-      // own property, not a duck-typed closure) picks it up, and its toString() supplies
-      // the unquoted display text.
+      // Built-ins (e.g. Python's `abs`, `print`) have no defining frame, and py-slang sends no closureFrameId for them.
+      // The string fallback below would make StashItemComponent wrap the bare name in quotes, as if it were a Python
+      // string. Render a plain JS function instead: isBuiltInFn() (no 'environment' own property, not a duck-typed
+      // closure) picks it up, and its toString() supplies the unquoted display text.
       const cacheKey = `builtin@${v.displayValue}`;
       if (closureCache.has(cacheKey)) {
         return closureCache.get(cacheKey);
@@ -230,13 +216,12 @@ function toJsValue(
     const fakeFn: any = function SnapshotClosure() {};
     fakeFn.id = `snap_${++_closureSeq}_${closureEnvId}`;
     fakeFn.environment = envMap.get(closureEnvId) ?? null;
-    // getParamsText reads the parameters from `functionName`, up to its `=>`.
     fakeFn.functionName = `(${params.join(", ")}) => {}`;
-    // The body's source, if the evaluator sends it (py-slang's `metadata.body`), for getBodyText.
+    // For getBodyText, if the evaluator sends the body's source (py-slang's `metadata.body`).
     if (typeof meta?.body === "string") {
       fakeFn.bodySource = meta.body;
     }
-    // Its local and global names, if the evaluator sends them (py-slang's `metadata.locals` and
+    // For getScopeNamesTexts, if the evaluator sends the local and global names (py-slang's `metadata.locals` and
     // `metadata.globals`), for getScopeNamesTexts.
     if (Array.isArray(meta?.locals) && Array.isArray(meta?.globals)) {
       fakeFn.localNames = meta.locals;
@@ -255,7 +240,6 @@ function toJsValue(
     return fakeFn;
   }
 
-  // Fallback: render as a string primitive (shows as PrimitiveValue)
   return v.displayValue;
 }
 
@@ -317,7 +301,7 @@ function addListToHeaps(value: unknown, seen: Set<unknown>): void {
   }
 }
 
-/** Build a duck-typed stack that satisfies the IStack interface used by ControlStack/StashStack. */
+/** A duck-typed stack that satisfies the IStack interface used by ControlStack/StashStack. */
 function makeFakeStack<T>(items: T[]) {
   const storage = [...items];
   const stack = {
@@ -334,7 +318,6 @@ function makeFakeStack<T>(items: T[]) {
       storage.length = 0;
       storage.push(...other.getStack());
     },
-    // Control-specific extras
     canAvoidEnvInstr: () => true,
     copy: () => makeFakeStack([...storage]),
   };
@@ -348,10 +331,9 @@ export type SnapshotAdapterResult = {
 };
 
 export function buildFakeEnvTreeFromSnapshot(snapshot: CseSnapshot): SnapshotAdapterResult {
-  // py-slang has three top-level envs: global (tail=null), prelude (tail=null, built-ins),
-  // and programEnvironment (tail=prelude). We hide the prelude frame — it's noisy (full of
-  // built-in functions) and Source CSE Machine also hides it (via removePreludeEnv).
-  // Instead we reparent any child of prelude directly to global, matching Source's behaviour.
+  // py-slang has three top-level envs: global (tail=null), prelude (tail=null, built-ins) and programEnvironment
+  // (tail=prelude). The prelude frame is hidden, as Source's CSE Machine hides it (removePreludeEnv): it is noisy, full of
+  // built-in functions. Any child of the prelude is reparented to global.
   const rawFrames = snapshot.environments;
   const globalFrame = rawFrames.find(
     (f: CseSerializedEnvFrame) => f.name === "global" && f.parentId === null,
@@ -364,10 +346,9 @@ export function buildFakeEnvTreeFromSnapshot(snapshot: CseSnapshot): SnapshotAda
       return rawFrames;
     }
     if (!preludeFrame) {
-      // No prelude env serialized (ch1: misc+math preludes are empty strings, so no prelude env
-      // is ever pushed onto the call stack). Any orphaned top-level frame — i.e. a frame other
-      // than global that also has parentId=null because its tail was undefined — must be
-      // reparented to global so EnvTree.insert doesn't silently drop it.
+      // No prelude env was serialized (ch1: the preludes are empty strings, so none is pushed onto the call stack).
+      // Any other top-level frame (parentId=null because its tail was undefined) is reparented to global, or
+      // EnvTree.insert would silently drop it.
       return rawFrames.map((f: CseSerializedEnvFrame) =>
         f !== globalFrame && f.parentId === null ? { ...f, parentId: globalFrame.id } : f,
       );
@@ -379,21 +360,18 @@ export function buildFakeEnvTreeFromSnapshot(snapshot: CseSnapshot): SnapshotAda
       );
   })();
 
-  // One cache per snapshot render: same logical Python closure/list → same JS object,
-  // so Layout.values memoization (keyed by object identity) produces one canvas box.
+  // One cache per snapshot render: the same closure or list maps to the same JS object, so Layout.values memoization
+  // (keyed by object identity) draws one canvas box.
   const closureCache = new Map<string, unknown>();
   const listCache = new Map<string | number, unknown>();
 
   // ── Pass 1: create bare Environment objects ─────────────────────────────
   const envMap = new Map<string, Environment>();
   for (const f of frames) {
-    // Frame.tsx accesses entries[0][0] for 'global' env without guarding for empty heads.
-    // py-slang's global env has no head bindings (builtins live in nativeStorage), so we
-    // pre-populate the same sentinel Source uses to keep Frame's constructor from crashing.
-    // The sentinel stands in for "the builtins live somewhere you cannot see" — true for
-    // py-slang, whose builtins are in nativeStorage and whose global frame is genuinely empty.
-    // js-slang puts every builtin in the global environment's own head, so that frame arrives
-    // full and the sentinel would just be a spurious extra row above the real bindings.
+    // Frame.tsx reads entries[0][0] for the 'global' env without guarding against empty heads, so pre-populate the
+    // sentinel Source uses. It stands in for "the builtins live somewhere you cannot see", which is true for py-slang
+    // (builtins in nativeStorage, genuinely empty global frame) but not for js-slang, whose global frame arrives full
+    // and would get a spurious extra row above the real bindings.
     const needsGlobalSentinel = f.name === "global" && f.bindings.length === 0;
     const head: Record<string, unknown> = needsGlobalSentinel
       ? { [Config.GlobalFrameDefaultText]: Symbol() }
@@ -405,7 +383,6 @@ export function buildFakeEnvTreeFromSnapshot(snapshot: CseSnapshot): SnapshotAda
       tail: null as Environment | null,
       heap: new Heap(),
       globalNames: f.globalNames,
-      // The frame's heading, if the evaluator chose one (see Frame.tsx's getFrameLabel).
       label: f.label,
     } as unknown as Environment;
     envMap.set(f.id, env);
@@ -440,9 +417,8 @@ export function buildFakeEnvTreeFromSnapshot(snapshot: CseSnapshot): SnapshotAda
   }
 
   // ── Pass 3a: populate non-closure values ────────────────────────────────
-  // Done first so the envMap is complete when closures look up their environments.
-  // Use Object.defineProperty to preserve const (writable:false) vs let (writable:true)
-  // so Frame.tsx renders := vs : correctly.
+  // First, so envMap is complete when closures look up their environments. Object.defineProperty keeps const
+  // (writable:false) apart from let (writable:true), so Frame.tsx renders := vs : correctly.
   for (const f of frames) {
     const env = envMap.get(f.id)!;
     for (const b of f.bindings) {
@@ -469,11 +445,9 @@ export function buildFakeEnvTreeFromSnapshot(snapshot: CseSnapshot): SnapshotAda
           enumerable: true,
           configurable: true,
         });
-        // If this closure was defined in a different frame than where it is bound
-        // (e.g. a lambda returned from a function), add it to the defining frame's heap.
-        // Source CSE Machine's getUnreferencedObjects() will then create a dummy binding
-        // in that dead frame, making isMainReference() return true and positioning the
-        // FnValue circle correctly beside the dead frame instead of at (0,0).
+        // A closure bound in a frame other than the one it was defined in (e.g. a lambda returned from a function) goes
+        // into the defining frame's heap. getUnreferencedObjects() then makes a dummy binding in that dead frame, which
+        // makes isMainReference() true and puts the FnValue circle beside the dead frame instead of at (0,0).
         const definingEnv = (val as any)?.environment;
         if (definingEnv && definingEnv !== env) {
           definingEnv.heap.add(val);
@@ -492,11 +466,9 @@ export function buildFakeEnvTreeFromSnapshot(snapshot: CseSnapshot): SnapshotAda
   }
 
   // ── Pass 3c: populate anonymous heap objects ─────────────────────────────
-  // Closures serialized in heapObjects are NOT bound to any name — they were placed
-  // directly in the frame's heap by the Closure constructor (e.g. a lambda returned
-  // from a function before assignment).  Adding them to env.heap lets
-  // getUnreferencedObjects() find them and render the dangling-arrow visualization
-  // that appears in dead frames for short-lived closures.
+  // Closures in heapObjects are bound to no name: the Closure constructor placed them directly in the frame's heap (e.g.
+  // a lambda returned from a function before assignment). In env.heap, getUnreferencedObjects() finds them and draws
+  // the dangling arrow seen in dead frames for short-lived closures.
   for (const f of frames) {
     const env = envMap.get(f.id)!;
     for (const sv of f.heapObjects ?? []) {
@@ -508,16 +480,14 @@ export function buildFakeEnvTreeFromSnapshot(snapshot: CseSnapshot): SnapshotAda
   }
 
   // ── Pass 4: build EnvTree using the actual EnvTree class ────────────────
-  // EnvTree.insert() uses object identity as the map key, so we must insert
-  // environments in parent-before-child order.
+  // EnvTree.insert() keys on object identity and needs parents inserted before children.
   const envTree = new EnvTree();
   const rootFrames = frames.filter((f: CseSerializedEnvFrame) => !f.parentId);
   for (const f of rootFrames) {
     envTree.insert(envMap.get(f.id)!);
   }
 
-  // Insert child frames in parent-before-child order using a progress-based loop
-  // so arbitrarily deep chains (child serialized before parent) are handled correctly.
+  // A progress-based loop, so that arbitrarily deep chains (child serialized before parent) are handled.
   const inserted = new Set(rootFrames.map((f: CseSerializedEnvFrame) => f.id));
   let pending = frames.filter((f: CseSerializedEnvFrame) => !!f.parentId);
   let progress = true;
@@ -540,9 +510,8 @@ export function buildFakeEnvTreeFromSnapshot(snapshot: CseSnapshot): SnapshotAda
   const controlItems = [...snapshot.control].reverse().map(instr => {
     const meta = instr.metadata as any;
 
-    // ENVIRONMENT instructions: build a fake EnvInstr so the renderer draws an
-    // arrow from the control item to the frame it will restore.
-    // py-slang uses metadata.envId; js-slang sends displayText='ENVIRONMENT' + envId.
+    // ENVIRONMENT instructions: a fake EnvInstr, so the renderer draws an arrow from the control item to the frame it
+    // restores. py-slang uses metadata.envId; js-slang sends displayText='ENVIRONMENT' + envId.
     if (
       (instr.displayText.toLowerCase() === "environment" ||
         meta?.instrType === "env" ||
@@ -564,15 +533,11 @@ export function buildFakeEnvTreeFromSnapshot(snapshot: CseSnapshot): SnapshotAda
         : undefined;
 
     // ── Animation-aware reconstruction (js-slang conductor mode) ─────────────
-    // When js-slang serializes control items it embeds instrType / nodeType in
-    // metadata so the animation system can dispatch on the real type instead of
-    // treating everything as a generic Identifier.
+    // js-slang embeds instrType / nodeType in metadata, so the animation system can dispatch on the real type.
 
     if (meta?.instrType !== undefined) {
-      // Reconstruct a duck-typed instruction object for the animation system.
-      // Note: no `type` field — isInstr() detects these via instrType, and
-      // getControlItemComponent dispatches on instrType for display (reads
-      // symbol / numOfArgs / arity which we forward here).
+      // No `type` field: isInstr() detects these via instrType, and getControlItemComponent dispatches on instrType
+      // (reads symbol / numOfArgs / arity, forwarded here).
       return {
         instrType: meta.instrType as InstrType,
         symbol: meta.symbol as string | undefined,
@@ -583,19 +548,16 @@ export function buildFakeEnvTreeFromSnapshot(snapshot: CseSnapshot): SnapshotAda
     }
 
     if (meta?.nodeType) {
-      // Keep type:'Identifier' so getControlItemComponent uses astToString(node)
-      // which returns node.name — i.e. the display text we want.  Store the real
-      // AST type in __snapAnimType so CseMachineAnimation.handleNode can dispatch
-      // correctly for animations without breaking the control-stack display.
+      // Keep type:'Identifier' so getControlItemComponent uses astToString(node), which returns node.name, the display
+      // text. The real AST type goes in __snapAnimType for CseMachineAnimation.handleNode to dispatch on.
       const nodeType = meta.nodeType as string;
       const bodyLength: number = (meta.bodyLength as number | undefined) ?? 0;
       const bodyNodeTypes: (string | undefined)[] =
         (meta.bodyNodeTypes as (string | undefined)[] | undefined) ?? [];
 
-      // Build a body array for block-like nodes so handleNode can check body.length.
-      // Stub elements' types drive the recursive handleNode call when body.length === 1.
-      // ExpressionStatement delegates to .expression, so give it a BinaryExpression
-      // stub that lands in the ControlExpansionAnimation case.
+      // A body array for block-like nodes, so handleNode can check body.length; with one element, the stub's type drives
+      // the recursive handleNode call. ExpressionStatement delegates to .expression, so it gets a BinaryExpression stub,
+      // which lands in the ControlExpansionAnimation case.
       const body = Array.from({ length: bodyLength }, (_, i) => {
         const t = bodyNodeTypes[i] ?? "VariableDeclaration";
         if (t === "ExpressionStatement") {
@@ -610,38 +572,32 @@ export function buildFakeEnvTreeFromSnapshot(snapshot: CseSnapshot): SnapshotAda
         loc,
         __snapAnimType: nodeType,
         __snapBody: body,
-        // Marks an expression statement (py-slang#270) so getControlItemComponent can
-        // color it distinctly — otherwise it's indistinguishable from a bare sub-expression
-        // until the "pop" that discards its value shows up on a later step.
+        // Marks an expression statement so getControlItemComponent colours it distinctly; otherwise it looks like a bare
+        // sub-expression until the "pop" that discards its value.
         __snapTag: instr.tag,
       } as any;
     }
 
     // ── Fallback (py-slang or untyped items) ──────────────────────────────────
-    // isNode() accepts any object with a .type field; the animation system will
-    // treat this as a generic identifier lookup (and the try/catch in Layout
-    // absorbs any animation failure without breaking the visualisation).
+    // isNode() accepts any object with a .type field; the animation system treats this as a generic identifier lookup
+    // (Layout's try/catch absorbs any animation failure).
     return { type: "Identifier" as const, name: instr.displayText, loc, __snapTag: instr.tag };
   });
 
-  // py-slang now emits real ENVIRONMENT instructions (pointing to the caller's env) for
-  // every function call. Those are picked up by collectRootEnvIds Root 3, keeping all
-  // call-stack frames alive without any synthetic injection here.
+  // py-slang emits real ENVIRONMENT instructions (pointing to the caller's env) for every call; collectRootEnvIds Root 3
+  // picks them up, which keeps all call-stack frames alive.
   const fakeControl = makeFakeStack(controlItems);
 
   // ── Build fake Stash ─────────────────────────────────────────────────────
-  // The evaluator serializes stash newest-first (rawStash.slice().reverse()), so we must
-  // reverse back to oldest-first order to match the real Stash.getStack() convention
-  // (index 0 = bottom/oldest, last index = top/newest).  Without this reversal the stash
-  // displays backwards and the animation system picks the wrong item as the "closure".
+  // The evaluator serializes the stash newest-first, so reverse it back to the real Stash.getStack() order (index 0 =
+  // bottom/oldest). Otherwise the stash displays backwards and the animation picks the wrong item as the "closure".
   const stashSv = [...snapshot.stash].reverse();
   const stashItems = stashSv.map(sv => toJsValue(sv, envMap, closureCache, listCache));
 
-  // Stash closures and lists not yet assigned to a name still need to appear in their env's heap
-  // (a closure's defining env; a list's, from its metadata.envId) so getUnreferencedObjects() can
-  // render them as an unbound arrow in that frame — matching the non-conductor CSE machine's
-  // behaviour at the step before `assign foo` runs. Without this, a list that only the stash holds
-  // (e.g. the e-stepper's `length(llist(1, 2, 3))`, before the call binds it) is not drawn at all.
+  // Stash closures and lists not yet assigned to a name still need to appear in their env's heap (a closure's defining
+  // env; a list's, from its metadata.envId), so that getUnreferencedObjects() draws them as an unbound arrow in that
+  // frame, as the non-conductor CSE machine does at the step before `assign foo` runs. A list that only the stash holds
+  // (e.g. the e-stepper's `length(llist(1, 2, 3))`, before the call binds it) is otherwise not drawn.
   for (let i = 0; i < stashSv.length; i++) {
     const sv = stashSv[i];
     const label = sv.label.toLowerCase();
