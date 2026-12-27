@@ -18,6 +18,7 @@ import {
   truncateText,
 } from "../CseMachineUtils";
 import { ArrowFromControlItemComponent } from "./arrows/ArrowFromControlItemComponent";
+import { arrowSelection } from "./arrows/ArrowSelection";
 import { Frame } from "./Frame";
 import { Visible } from "./Visible";
 
@@ -117,6 +118,9 @@ export class ControlItemComponent extends Visible implements IHoverable {
   }
 
   setArrowSourceNormalStyle(): void {
+    if (arrowSelection.isEndpointSelected(this)) {
+      return;
+    }
     this.tag?.stroke(this.strokeColor());
     this.secItem?.fill(this.textColor());
   }

@@ -7,6 +7,7 @@ import { Layout } from "../../CseMachineLayout";
 import type { DataArray, IHoverable, ReferenceType } from "../../CseMachineTypes";
 import { isMainReference } from "../../CseMachineUtils";
 import { ArrayEmptyUnit } from "../ArrayEmptyUnit";
+import { arrowSelection } from "../arrows/ArrowSelection";
 import { ArrayUnit } from "../ArrayUnit";
 import { Binding } from "../Binding";
 import { Frame } from "../Frame";
@@ -128,6 +129,9 @@ export class ArrayValue extends Value implements IHoverable {
   }
 
   setArrowSourceNormalStyle(): void {
+    if (arrowSelection.isEndpointSelected(this)) {
+      return;
+    }
     this.units.forEach(unit => unit.setArrowSourceNormalStyle());
   }
 

@@ -15,6 +15,7 @@ import {
   setHoveredCursor,
   setUnhoveredCursor,
 } from "../CseMachineUtils";
+import { arrowSelection } from "./arrows/ArrowSelection";
 import { Frame } from "./Frame";
 import { Visible } from "./Visible";
 
@@ -146,6 +147,9 @@ export class Text extends Visible implements IHoverable {
   }
 
   setArrowSourceNormalStyle(): void {
+    if (arrowSelection.isEndpointSelected(this)) {
+      return;
+    }
     this.ref.current?.fill(this.options.faded ? fadedTextColor() : defaultTextColor());
   }
 
