@@ -1,34 +1,25 @@
 import type { RefId, SerializedDataVisualizerNode } from "@sourceacademy/common-data-visualizer";
 
 /**
- * Cycle-detection and pair/list/tree classification for one serialized data-visualizer node tree.
+ * Cycle detection and pair/list/tree classification for one serialized data-visualizer node tree.
  *
- * Ported from the old pre-Conductor frontend's `DataVisualizer` (`hasCycle`/`isBinaryTree`/
- * `isGeneralTree`/`initializeTreeMetaData`), generalized from a fixed 2-element-pair-only
- * representation to {@link SerializedDataVisualizerNode}'s N-ary `"array"` variant (needed because a
- * native Python list, unlike a Source/SICP pair-chain, is not fixed at length 2). This lives here,
- * once, host-side — see this package's sibling `runner-data-visualizer` package for why that logic is
- * *not* duplicated per language.
+ * Works on {@link SerializedDataVisualizerNode}'s N-ary `"array"` variant, because a native Python list, unlike a
+ * Source/SICP pair-chain, is not fixed at length 2. It lives here, once, on the host side; see the sibling
+ * `runner-data-visualizer` package for why the logic is not duplicated per language.
  *
- * Deliberate behavior changes from the old version (flagged, not silently replicated):
- *  - The old `hasCycle` used one `WeakSet` shared across both recursive branches with no
- *    backtrack-removal, so it flagged *any* revisited node as cyclic — including a harmless DAG where
- *    two branches merely reference the same substructure. This version distinguishes a true back-edge
- *    ({@link ClassificationResult.isCyclic}) from mere reference sharing
- *    ({@link ClassificationResult.isSharedStructure}) via a DFS-path-scoped `Set<RefId>`.
- *  - The old code classified tree-shape from only the *first* `draw_data` argument (via global
- *    static state) and reused that one classification for every argument in the call. This module is
- *    a pure function of one node, meant to be called once per argument — see the runner-data-
- *    visualizer package's per-row `RefIdAllocator` for the identity story this relies on.
+ * - A true back-edge ({@link ClassificationResult.isCyclic}) is told apart from mere reference sharing
+ *   ({@link ClassificationResult.isSharedStructure}), such as a DAG whose two branches reference the same
+ *   substructure, by a DFS-path-scoped `Set<RefId>`.
+ * - This module is a pure function of one node, meant to be called once per argument of a `draw_data` call; see the
+ *   runner-data-visualizer package's per-row `RefIdAllocator` for the identity story this relies on.
  */
 
-/** A node's "type" for homogeneity comparisons — the closest equivalent to the old code's `typeof`. */
+/** A node's "type" for homogeneity comparisons, the equivalent of `typeof`. */
 function typeLabel(node: SerializedDataVisualizerNode): string {
   return node.type === "leaf" ? node.label : node.type;
 }
 
-/** True for a node that can be a pair-chain link: an `"array"` with exactly two children. A native
- * (non-length-2) list is deliberately never tree/pair-eligible — see this file's module doc comment. */
+/** True for a node that can be a pair-chain link: an `"array"` with exactly two children. A native list of another length is never tree/pair-eligible. */
 function isPairNode(
   node: SerializedDataVisualizerNode,
 ): node is Extract<SerializedDataVisualizerNode, { type: "array" }> {
@@ -36,11 +27,10 @@ function isPairNode(
 }
 
 /**
- * Walks the tree once, tracking which `"array"` refIds are ancestors of the node currently being
- * visited. Because the runner already collapses every repeat occurrence of a
- * value into a `"ref"` node (see `RefIdAllocator`), this function never needs its own identity
- * tracking — it only needs to know, at each `"ref"` it encounters, whether that refId is *currently
- * on the path from the root* (a true cycle) or was merely visited and left earlier (harmless sharing).
+ * Walks the tree once, tracking which `"array"` refIds are ancestors of the node being visited. The runner already
+ * collapses every repeat occurrence of a value into a `"ref"` node (see `RefIdAllocator`), so no identity tracking is
+ * needed here: at each `"ref"` it only matters whether that refId is currently on the path from the root (a true
+ * cycle) or was visited and left earlier (harmless sharing).
  */
 function detectCyclesAndSharing(root: SerializedDataVisualizerNode): {
   isCyclic: boolean;
@@ -157,26 +147,18 @@ function isBinaryTreeNode(node: SerializedDataVisualizerNode, rootLabel: string 
  * tree, since the recursive call on that non-pair, non-empty tail falls through to `!isPairNode` and
  * returns `false`.
  *
- * Re-derived from the old `isGeneralTree` by tracing its actual behavior against worked examples
- * (not from its structure — the original conflated "is this one node" and "is this a sibling list"
- * into one function, distinguished only by which recursive branch called it, and leaned on several
- * JavaScript loose-equality/out-of-bounds-indexing quirks with no clean equivalent on a typed node
- * representation). The result is deliberately permissive: it does not single out "the first element
- * is the label, the second is a nested children-list" as a distinct shape — every position in the
- * chain is checked identically. This is intentional, confirmed by hand-tracing the old algorithm, and
- * accepts every general-tree encoding SICPy actually produces:
+ * Every position in the chain is checked identically: the result is deliberately permissive, and does not single out
+ * "the first element is the label, the second is a nested children-list" as a distinct shape. It accepts every
+ * general-tree encoding SICPy actually produces:
  *  - SICP-textbook `list(label, list-of-branches)` — the branches list is itself compound, so it
  *    recurses into this same check.
  *  - A flat `llist(label, child1, child2, ...)` — each child is checked identically to the label; no
  *    slot is special-cased.
  *  - A flat list with no compound elements at all (e.g. `llist(1, 2, 3)`) — every element trivially
  *    passes since only compound elements are recursively checked.
- * It also means a valid {@link isBinaryTreeNode | binary tree} is always also a valid general tree
- * (a binary tree is, structurally, just a proper list whose compound elements happen to recurse the
- * same way) — this is not a bug, it mirrors the old tool's actual behavior; General Tree View is a
- * strict superset of Binary Tree View, not a disjoint alternative. Unlike {@link isBinaryTreeNode},
- * this does not enforce data-label homogeneity across siblings — a general tree's data payloads are
- * not required to share one type.
+ * So a valid {@link isBinaryTreeNode | binary tree} is always also a valid general tree (structurally, a proper list
+ * whose compound elements recurse the same way): General Tree View is a strict superset of Binary Tree View, not a
+ * disjoint alternative. Unlike {@link isBinaryTreeNode}, this does not enforce data-label homogeneity across siblings.
  */
 function isGeneralTreeNode(node: SerializedDataVisualizerNode): boolean {
   if (node.type === "empty") {
@@ -192,11 +174,8 @@ function isGeneralTreeNode(node: SerializedDataVisualizerNode): boolean {
   return isGeneralTreeNode(rest);
 }
 
-/** Depth/position/color layout bookkeeping for rendering a classified tree, keyed by {@link RefId}
- * instead of the old code's live-object-identity `WeakMap`s. Mirrors `initializeTreeMetaData`, minus
- * the old code's view-mode gating (`treeMode`/`binTreeMode` toggles) — computing this is cheap, so it
- * is always populated when the node is a binary or general tree, and it is up to the renderer (not
- * this module) to decide which parts a given view mode actually uses. */
+/** Depth/position/color layout bookkeeping for rendering a classified tree, keyed by {@link RefId}. It is always
+ * populated for a binary or general tree, as computing it is cheap; the renderer decides which parts a view mode uses. */
 export interface TreeLayout {
   treeDepth: number;
   longestNodePos: number;
@@ -259,10 +238,8 @@ function computeLayout(root: SerializedDataVisualizerNode): TreeLayout {
   return { treeDepth, longestNodePos, colorByRefId, posByRefId, nodeCountByDepth };
 }
 
-/** True if a `"function"` node appears anywhere in the tree. Mirrors the old `Tree.fromSourceStructure`'s
- * `constructFunction`, which forced both tree flags false the moment it built a function node. That
- * now applies to Binary Tree View only: General Tree View treats a function as a data item (see
- * {@link classify}). */
+/** True if a `"function"` node appears anywhere in the tree. That disqualifies a Binary Tree View only: General Tree View
+ * treats a function as a data item (see {@link classify}). */
 function containsFunction(node: SerializedDataVisualizerNode): boolean {
   switch (node.type) {
     case "function":
@@ -299,8 +276,8 @@ export function classify(node: SerializedDataVisualizerNode): ClassificationResu
   }
 
   // General Tree View treats a function like any other data item, so a tree of functions (e.g.
-  // `llist(lambda x: x, lambda y: y)`) is a valid general tree. Binary Tree View keeps the old tool's
-  // rule that any function disqualifies the structure.
+  // `llist(lambda x: x, lambda y: y)`) is a valid general tree. Binary Tree View is disqualified by
+  // any function.
   const isBinTree = !containsFunction(node) && isBinaryTreeNode(node, null);
   const isGenTree = isGeneralTreeNode(node);
   return {
