@@ -1,0 +1,32 @@
+{
+  "src/web/environment-diagram/src/CseMachine.tsx": {
+    "local/todo-needs-issue": {
+      "count": 1
+    }
+  },
+  "src/web/environment-diagram/src/CseMachineAnimation.tsx": {
+    "local/todo-needs-issue": {
+      "count": 1
+    }
+  },
+  "src/web/environment-diagram/src/CseMachineTypes.ts": {
+    "local/todo-needs-issue": {
+      "count": 1
+    }
+  },
+  "src/web/environment-diagram/src/CseMachineUtils.ts": {
+    "local/todo-needs-issue": {
+      "count": 8
+    }
+  },
+  "src/web/environment-diagram/src/animationComponents/base/AnimationComponents.tsx": {
+    "local/todo-needs-issue": {
+      "count": 1
+    }
+  },
+  "src/web/environment-diagram/src/components/Frame.tsx": {
+    "local/todo-needs-issue": {
+      "count": 4
+    }
+  }
+}

@@ -16,7 +16,7 @@
     "test": "vitest run",
     "test-coverage": "vitest run --coverage",
     "test:dev": "vitest",
-    "lint": "eslint --concurrency=auto src",
+    "lint": "eslint --concurrency=auto src && node --test eslint-rules/todo-needs-issue.test.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,json,js,mjs}\"",
     "format:ci": "prettier --list-different \"**/*.{ts,tsx,json,js,mjs}\""
   },
