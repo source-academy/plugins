@@ -65,32 +65,26 @@ export function assert(condition: boolean, msg?: string): asserts condition {
   }
 }
 
-/** Returns `true` if `object` is empty */
 function isEmptyObject(object: object): object is EmptyObject {
   return Object.keys(object).length === 0;
 }
 
-/** Returns `true` if `x` is a source object, e.g. runes */
 export function isSourceObject(x: any): x is SourceObject {
   return isObject(x) && !isFunction(x) && "toReplString" in x && isFunction(x.toReplString);
 }
 
-/** Returns `true` if `object` is `Environment` */
 function isEnvironment(object: object): object is Environment {
   return "head" in object && "tail" in object && "name" in object;
 }
 
-/** Returns `true` if `object` is `EnvTreeNode` */
 function isEnvTreeNode(object: object): object is EnvTreeNode {
   return "parent" in object && "children" in object;
 }
 
-/** Returns `true` if `object` is `EnvTree` */
 function isEnvTree(object: object): object is EnvTree {
   return "root" in object;
 }
 
-/** Returns `true` if `env` is empty (that is, head of env is an empty object) */
 export function isEmptyEnvironment(env: Env): env is Env & { head: EmptyObject } {
   return env === null || isEmptyObject(env.head);
 }
@@ -105,10 +99,9 @@ export function isProgramEnvironment(env: Env): boolean {
 }
 
 /**
- * Returns `true` if a frame may be left out of the diagram as boring: it has no bindings, no live
- * closure or array draws its arrow to it as its defining environment (#4380), and nothing is
- * homed in it at all — not even a dead function or array, which the diagram draws greyed out
- * beside its frame, so the frame stays too.
+ * Whether a frame may be left out of the diagram as boring: it has no bindings, no live closure or array draws its
+ * arrow to it as its defining environment, and nothing is homed in it, not even a dead function or array (which the
+ * diagram draws greyed out beside its frame, so the frame stays too).
  */
 function isPrunableEnvironment(env: Env): boolean {
   return (
@@ -119,12 +112,10 @@ function isPrunableEnvironment(env: Env): boolean {
   );
 }
 
-/** Returns `true` if `data` is an array */
 function isArray(data: any): data is any[] {
   return Array.isArray(data);
 }
 
-/** Returns `true` if `data` is a JS Slang array with properties `id` and `environment` */
 export function isDataArray(data: any): data is DataArray {
   return (
     isArray(data) &&
@@ -133,29 +124,23 @@ export function isDataArray(data: any): data is DataArray {
   );
 }
 
-/** Returns `true` if `x` is a Javascript function */
 function isFunction(x: any): x is Function {
   return x && {}.toString.call(x) === "[object Function]";
 }
 
-/** Returns `true` if `data` is a built-in function */
 export function isBuiltInFn(data: Data): data is BuiltInFn {
   // Extra `environment` check for functions returned from `stream`
   // TODO: remove if `stream` becomes a pre-defined function
   return isFunction(data) && !isClosure(data) && !{}.hasOwnProperty.call(data, "environment");
 }
 
-/** Returns `true` if `data` is a pre-defined function */
 function isPredefinedFn(data: Data): data is PredefinedFn {
   return isClosure(data) && data.predefined;
 }
 
 const closureFields = ["id", "environment", "functionName", "predefined", "node", "originalNode"];
 
-/**
- * Returns `true` if `data` is a closure: a function with the fields of `Closure` as own properties
- * (js-slang's own closures have them, so they need no `instanceof` check of their own).
- */
+/** A function with the fields of `Closure` as own properties (js-slang's own closures have them). */
 export function isClosure(data: Data): data is Closure {
   const obj = {};
   return (
@@ -164,22 +149,17 @@ export function isClosure(data: Data): data is Closure {
   );
 }
 
-/**
- * Returns `true` if `data` is a function returned from calling `stream`.
- * TODO: remove if `stream` becomes a pre-defined function
- */
+// TODO: remove if `stream` becomes a pre-defined function
 export function isStreamFn(data: Data): data is StreamFn {
   return isFunction(data) && !isClosure(data) && {}.hasOwnProperty.call(data, "environment");
 }
 
-/** Returns `true` if `data` is a function that is built-in or pre-defined */
 export function isGlobalFn(data: Data): data is GlobalFn {
   return isBuiltInFn(data) || isPredefinedFn(data);
 }
 
 /**
- * Returns `true` if `data` is **not** a function that is built-in or pre-defined.
- * In other words, it is either a closure that is not predefined, or a stream function.
+ * Not a built-in or pre-defined function: a closure that is not predefined, or a stream function.
  *
  * TODO: remove checking for `isStreamFn` if `stream` becomes pre-defined
  */
@@ -187,7 +167,6 @@ export function isNonGlobalFn(data: Data): data is NonGlobalFn {
   return (isClosure(data) && !isPredefinedFn(data)) || isStreamFn(data);
 }
 
-/** Returns `true` if `data` is null */
 export function isNull(data: Data): data is null {
   return data === null;
 }
@@ -203,32 +182,27 @@ export function isSnapshotNone(data: unknown): boolean {
   );
 }
 
-/** Returns `true` if `data` is undefined */
 function isUndefined(data: Data): data is undefined {
   return data === undefined;
 }
 
-/** Returns `true` if `data` is a string */
 function isString(data: Data): data is string {
   return typeof data === "string";
 }
 
-/** Returns `true` if `data` is a number */
 function isNumber(data: Data): data is number {
   return typeof data === "number";
 }
 
-/** Returns `true` if `data` is a symbol */
 export function isUnassigned(data: Data): data is Unassigned {
   return typeof data === "symbol";
 }
 
-/** Returns `true` if `data` is a boolean */
 function isBoolean(data: Data): data is boolean {
   return typeof data === "boolean";
 }
 
-/** Returns `true` if `data` is a primitive, which are non-reference types and source objects */
+/** A primitive: a non-reference type or a source object. */
 export function isPrimitiveData(data: Data): data is Primitive {
   return (
     isUndefined(data) ||
@@ -245,7 +219,6 @@ type ExtendedSet<T> = Set<T> & {
   difference(other: Set<T>): Set<T>;
 };
 
-/** Returns environment given its `id`, recursively searching starting from `node` */
 function findEnvById(node: EnvTreeNode, id: string): Env | null {
   if (node.environment && node.environment.id === id) {
     return node.environment as Env;
@@ -259,7 +232,6 @@ function findEnvById(node: EnvTreeNode, id: string): Env | null {
   return null;
 }
 
-/** Returns id of specific values */
 function getObjectId(value: any): string | null {
   if (!value) {
     return null;
@@ -270,16 +242,13 @@ function getObjectId(value: any): string | null {
   return null;
 }
 
-/** Adds the id of environments (that are reachable from `value`) into `roots` */
 function addEnvFromValue(value: any, roots: Set<string>) {
-  // closures / stream functions created by Source
   if (isClosure(value) || isStreamFn(value)) {
     if (value.environment) {
       roots.add(value.environment.id);
     }
   }
 
-  // JS Slang arrays (have id + environment)
   if (isDataArray(value)) {
     if (value.environment) {
       roots.add(value.environment.id);
@@ -287,7 +256,6 @@ function addEnvFromValue(value: any, roots: Set<string>) {
   }
 }
 
-/** Returns a set of id of root environments */
 function collectRootEnvIds(): Set<string> {
   const roots = new Set<string>();
 
@@ -388,7 +356,6 @@ function markReachableEnvs(
   rootIds.forEach(id => {
     const env = findEnvById(envTree.root, id);
     if (env) {
-      // to add the root envs to the worklist for DFS later on
       pushEnv(env);
     }
   });
@@ -398,7 +365,6 @@ function markReachableEnvs(
     pushEnv(env.tail as Env); //add tail env to worklist since we only go through the head in one iteration
 
     Object.values(env.head).forEach(v => {
-      //adds envs and objects referenced by this env's head
       pushEnvFromData(v, pushEnv, markLiveObject, visitedObjects, markClosureHome);
     });
   }
@@ -410,7 +376,7 @@ function markReachableEnvs(
  * `closureHomeEnvIds` is the subset of `liveEnvIds` that are some live closure's or array's *own*
  * defining environment (as opposed to merely an ancestor reached via another live environment's
  * tail chain) — an otherwise-empty frame in this set must not be pruned as "boring": it is the
- * anchor a value elsewhere still draws its arrow to (#4380). */
+ * anchor a value elsewhere still draws its arrow to. */
 export function computeLiveState(envTree: EnvTree): {
   liveEnvIds: Set<string>;
   liveObjectIds: Set<string>;
@@ -429,8 +395,6 @@ export function computeLiveState(envTree: EnvTree): {
   };
   const markClosureHome = (id: string) => closureHomeEnvIds.add(id);
 
-  // const visitedObjects = new Set<any>();
-
   Layout.stash.getStack().forEach((item: any) => {
     pushEnvFromData(item, pushEnv, undefined, new Set<any>(), markClosureHome);
   });
@@ -444,7 +408,6 @@ export function computeLiveState(envTree: EnvTree): {
     liveState.closureHomeEnvIds.add(id);
   }
 
-  // Mark objects that are live due to being on control/stash
   const markLiveObject = (id: string) => liveState.liveObjectIds.add(id);
   Layout.stash.getStack().forEach((item: any) => {
     pushEnvFromData(item, () => {}, markLiveObject, new Set<any>());
@@ -503,7 +466,6 @@ export function computeFramesCoordChange(oldLevels: Level[], newLevels: Level[])
         const oldFrame = oldLevelFrames[oldFrameIdx];
         const newFrame = newLevelFrames[newFrameIdx];
 
-        // If oldFrame and newFrame are NOT in the same position, push to result array
         if (
           oldFrame.x() != newFrame.x() ||
           normalizedOldLevels[levelIdx].y() != newLevels[levelIdx].y()
@@ -519,7 +481,6 @@ export function computeFramesCoordChange(oldLevels: Level[], newLevels: Level[])
   return result;
 }
 
-/** Returns a set with the elements in `set1` that are not in `set2` */
 export function setDifference<T>(set1: Set<T>, set2: Set<T>) {
   if ("difference" in Set.prototype) {
     return (set1 as ExtendedSet<T>).difference(set2);
@@ -574,10 +535,7 @@ export function isMainReference(value: Value, reference: ReferenceType) {
   return reference === mainReference;
 }
 
-/**
- * Returns `true` if `reference` is a dummy reference,
- * i.e. it is a dummy binding, or the reference is from an array which is unreferenced
- */
+/** A dummy reference is a dummy binding, or a reference from an unreferenced array. */
 export function isDummyReference(reference: ReferenceType) {
   return (
     (reference instanceof Binding && reference.isDummyBinding) ||
@@ -585,16 +543,11 @@ export function isDummyReference(reference: ReferenceType) {
   );
 }
 
-/** checks if `value` is a `number` */
-/** Returns `true` if `value` is a `number` */
 function isNumeric(value: string) {
   return /^-?\d+$/.test(value);
 }
 
-/**
- * Returns `true` if `key` is a dummy key.
- * dummy key is an integral unique id.
- */
+/** A dummy key is an integral unique id. */
 export function isDummyKey(key: string) {
   return isNumeric(key);
 }
@@ -611,12 +564,7 @@ function getMeasuringContext(): CanvasRenderingContext2D | null {
   return measuringContext;
 }
 
-/**
- * Uses canvas.measureText to compute and return the width of the given text of given font in pixels.
- *
- * @param {string} text The text to be rendered.
- * @param {string} font The css font descriptor that text is to be rendered with (e.g. "bold 14px verdana").
- */
+/** The width in pixels of `text` in `font` (a css font descriptor such as "bold 14px verdana"), by canvas.measureText. */
 export function getTextWidth(
   text: string,
   font: string = `${Config.FontStyle} ${Config.FontSize}px ${Config.FontFamily}`,
@@ -640,15 +588,7 @@ export function getTextWidth(
   return Math.round(metrics.width);
 }
 
-/**
- * Uses canvas.measureText to compute and return the height of the text box
- * given its font in pixels.
- *
- * @param {string} text The text to be rendered.
- * @param {string} font The css font descriptor that text is to be rendered with (e.g. "bold 14px verdana").
- * @param {number} fontSize The size of the font.
- * @param {number} width The width of the textbox the text will be rendered in.
- */
+/** The height in pixels of the text box that `text` takes in `font` at `fontSize`, wrapped at `width`, by canvas.measureText. */
 export function getTextHeight(
   text: string,
   width: number,
@@ -668,7 +608,6 @@ export function getTextHeight(
   return numberOfLines * fontSize;
 }
 
-/** Returns the parameter string of the given function, surrounded by brackets */
 export function getParamsText(data: Closure | GlobalFn | StreamFn): string {
   if (isClosure(data)) {
     let params = data.functionName.slice(0, data.functionName.indexOf("=>")).trim();
@@ -704,7 +643,6 @@ export function getFunctionTooltipMaxHeight(scopeNamesLineCount: number): number
   return Config.FnDescriptionMaxHeight + scopeNamesLineCount * Config.FontSize;
 }
 
-/** Returns the body string of the given function */
 export function getBodyText(data: Closure | GlobalFn | StreamFn): string {
   // A function from a snapshot whose evaluator sent the body's source (e.g. Python's, which has
   // no braces): one line as it is, several lines indented below the label.
@@ -746,7 +684,6 @@ export function setUnhoveredCursor(target: Node | Group) {
   }
 }
 
-/** Updates the styles of a Konva node and its children on hover, and then redraw the layer */
 export function setHoveredStyle(target: Node | Group, hoveredAttrs: any = {}): void {
   const nodes: (Group | Shape | Node)[] =
     target instanceof Group ? Array.from(target.children || []) : [];
@@ -760,7 +697,6 @@ export function setHoveredStyle(target: Node | Group, hoveredAttrs: any = {}): v
   });
 }
 
-/** Updates the styles of a Konva node and its children on unhover, and then redraw the layer */
 export function setUnhoveredStyle(target: Node | Group, unhoveredAttrs: any = {}): void {
   const nodes: (Group | Shape | Node)[] =
     target instanceof Group ? Array.from(target.children || []) : [];
@@ -783,11 +719,9 @@ export function setUnhoveredStyle(target: Node | Group, unhoveredAttrs: any = {}
   });
 }
 
-/** Returns whether the given environments `env1` and `env2` refer to the same environment. */
 export function isEnvEqual(env1: Env, env2: Env): boolean {
-  // Cannot check env references because of partial cloning of environment tree,
-  // so we can only check id. Guard against null — snapshot adapters may produce
-  // closures whose defining environment wasn't serialized.
+  // Only ids can be compared, as the environment tree is partially cloned. Guard against null: snapshot adapters may
+  // produce closures whose defining environment was not serialized.
   if (!env1 || !env2) {
     return false;
   }
@@ -851,22 +785,18 @@ function copyOwnPropertyDescriptors(source: any, destination: any) {
   if (isEnvTree(source) && isEnvTree(destination)) {
     copyOwnPropertyDescriptors(source.root, destination.root);
   } else if (isEnvTreeNode(source) && isEnvTreeNode(destination)) {
-    // recurse only on children and environment
     copyOwnPropertyDescriptors(source.children, destination.children);
     copyOwnPropertyDescriptors(source.environment, destination.environment);
   } else if (isArray(source) && isArray(destination)) {
-    // recurse on array items
     source.forEach((item, i) => copyOwnPropertyDescriptors(item, destination[i]));
   } else if (isEnvironment(source) && isEnvironment(destination)) {
     // TODO: revisit this approach of copying the raw values and descriptors from source,
     // as this defeats the purpose of deep cloning by referencing the original values again.
     // Perhaps, there should be a new deep cloning function that also clones property descriptors.
 
-    // copy descriptors from source frame to destination frame
     Object.defineProperties(destination.head, Object.getOwnPropertyDescriptors(source.head));
     // copy heap from source frame to destination frame as well, to preserve references
     destination.heap = source.heap;
-    // recurse on tail
     copyOwnPropertyDescriptors(source.tail, destination.tail);
   }
 }
@@ -884,9 +814,8 @@ export function deepCopyTree(value: EnvTree): EnvTree {
 }
 
 export function getNextChildren(c: EnvTreeNode): EnvTreeNode[] {
-  // A bindingless frame is normally boring and safe to collapse, but not when it's still the
-  // defining environment some live closure/array elsewhere draws its arrow to (#4380) — there
-  // would be nothing left for that arrow to point at.
+  // A bindingless frame is normally boring and safe to collapse, but not when it is the defining environment of a live
+  // closure/array elsewhere: its arrow would have nothing to point at.
   const isCollapsible = isPrunableEnvironment(c.environment);
   if (isCollapsible) {
     const nextChildren: EnvTreeNode[] = [];
@@ -913,7 +842,6 @@ export const truncateText = (programStr: string, maxWidth: number, maxHeight: nu
     return truncatedLine + Config.Ellipsis;
   });
 
-  // Add ellipsis for entire code block if needed
   if (getTextHeight([...lines, Config.Ellipsis].join("\n"), maxWidth) <= maxHeight) {
     return lines.join("\n");
   }
@@ -970,14 +898,7 @@ export const truncateFunctionTooltip = (
   return lines.join("\n");
 };
 
-/**
- * Typeguard for Instr to distinguish between program statements and instructions.
- * The typeguard from js-slang cannot be used due to Typescript raising some weird errors
- * with circular dependencies so it is redefined here.
- *
- * @param command A ControlItem
- * @returns true if the ControlItem is an instruction and false otherwise.
- */
+// Redefined here: js-slang's typeguard raises errors from circular dependencies.
 export const isInstr = (command: ControlItem): command is Instr => {
   return (command as Instr).instrType !== undefined;
 };
@@ -994,11 +915,9 @@ export function getControlItemComponent(
     : index === Layout.control.size() - 1;
   if (!isInstr(controlItem)) {
     if (!isNode(controlItem)) {
-      // should not happen
       throw new Error("Unknown control item type");
     }
 
-    // at this point, the control item is a node.
     switch ((controlItem as any).type) {
       case "Program": {
         // If the control item is the whole program
@@ -1289,7 +1208,6 @@ const getEnvId = (environment: Environment): string => {
   return environment.id;
 };
 
-// Function that returns whether the stash item will be popped off in the next step
 export const isStashItemInDanger = (stashIndex: number): boolean => {
   const controlItem = Layout.control.peek();
   if (controlItem && isInstr(controlItem)) {
