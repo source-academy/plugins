@@ -2,12 +2,19 @@ import eslintConfigPrettierFlat from "eslint-config-prettier/flat";
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
 
+import todoNeedsIssue from "./eslint-rules/todo-needs-issue.mjs";
+
 export default defineConfig([
   {
     ignores: ["**/dist", "coverage"],
   },
   tseslint.configs.recommended,
   eslintConfigPrettierFlat,
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    plugins: { local: { rules: { "todo-needs-issue": todoNeedsIssue } } },
+    rules: { "local/todo-needs-issue": "error" },
+  },
   {
     files: ["src/**/*.{ts,tsx}"],
     languageOptions: {
