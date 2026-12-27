@@ -231,7 +231,7 @@ export class CseAnimation {
     if (
       !lastControlItem ||
       !lastControlComponent ||
-      !CseMachine.getControlStash() // TODO: handle cases where there are only environment animations
+      !CseMachine.getControlStash() // TODO(#284): handle cases where there are only environment animations
     ) {
       return;
     }
