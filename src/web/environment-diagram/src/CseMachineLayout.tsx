@@ -67,34 +67,21 @@ export type LayoutCache = {
   largestWidth: number;
 };
 
-/** this class encapsulates the logic for calculating the layout */
 export class Layout {
-  /** the width of the stage */
   private static _width: number;
-  /** the height of the stage */
   private static _height: number;
-  /** the width of the controlStash stage */
   static controlStashWidth: number;
-  /** the height of the controlStash stage */
   static controlStashHeight: number;
-  /** the visible height of the stage */
   static visibleHeight: number = window.innerHeight;
-  /** the visible width of the stage */
   static visibleWidth: number = window.innerWidth;
-  /** total height of stage */
   static stageHeight: number = window.innerHeight;
-  /** total width of stage */
   static stageWidth: number = window.innerWidth;
-  /** the unique key assigned to each node */
   static key: number = 0;
-  /** scale factor for zooming and out of canvas */
+  /** scale factor for zooming in and out of canvas */
   static scaleFactor = 1.02;
 
-  /** the global environment */
   static globalEnvNode: EnvTreeNode;
-  /** grid of frames */
   static levels: Level[] = [];
-  /** the control and stash */
   static control: Control;
   static stash: Stash;
   static controlComponent: ControlStack;
@@ -106,11 +93,12 @@ export class Layout {
   /** all environment and value IDs that are live in the current context */
   static liveEnvIDs: Set<string> = new Set();
   static liveObjectIDs: Set<string> = new Set();
-  /** the subset of `liveEnvIDs` that are some live closure's/array's own defining environment —
-   * an otherwise-empty frame in this set must not be pruned in clear-dead-frames mode, since it is
-   * the anchor a value elsewhere still draws its arrow to (#4380) */
+  /**
+   * The subset of `liveEnvIDs` that are some live closure's/array's own defining environment. An otherwise-empty
+   * frame in this set must not be pruned in clear-dead-frames mode: it is the anchor a value elsewhere draws its
+   * arrow to.
+   */
   static closureHomeEnvIDs: Set<string> = new Set();
-  /** hide non-live frames temporarily for the current step */
   static clearDeadFrames: boolean = false;
   /** set to true during renderSnapshot() to skip EnvTree deep-copy and changepointSteps tracking */
   static snapshotMode: boolean = false;
@@ -184,7 +172,6 @@ export class Layout {
     Layout.stageRef.current?.batchDraw();
   }
 
-  /** memoized layout */
   static prevLayout: React.ReactNode;
   static currentDark: React.ReactNode;
   static currentLight: React.ReactNode;
@@ -356,7 +343,6 @@ export class Layout {
     }
   }
 
-  /** processes the runtime context from JS Slang */
   static setContext(envTree: EnvTree, control: Control, stash: Stash): void {
     Layout.currentLight = undefined;
     Layout.currentDark = undefined;
@@ -364,7 +350,6 @@ export class Layout {
     Layout.currentStackTruncDark = undefined;
     Layout.currentStackLight = undefined;
     Layout.currentStackTruncLight = undefined;
-    // clear/initialize data and value arrays
     Layout.values.clear();
     arrowSelection.clearSelection();
     Layout.key = 0;
@@ -376,9 +361,7 @@ export class Layout {
     Layout.control = control;
     Layout.stash = stash;
 
-    // remove prelude environment and merge bindings into global env
     Layout.removePreludeEnv();
-    // remove global functions that are not referenced in the program
     Layout.removeUnreferencedGlobalFns();
 
     // compute liveness on the same tree we render
@@ -387,9 +370,7 @@ export class Layout {
     Layout.liveObjectIDs = liveState.liveObjectIds;
     Layout.closureHomeEnvIDs = liveState.closureHomeEnvIds;
 
-    // initialize levels and frames
     Layout.initializeGrid();
-    // initialize control and stash
     Layout.initializeControlStash();
 
     if (CseMachine.getControlStash()) {
@@ -437,10 +418,7 @@ export class Layout {
     this.stashComponent = new StashStack(this.stash);
   }
 
-  /**
-   * remove prelude environment containing predefined functions, by merging the prelude
-   * objects into the global environment head and heap
-   */
+  /** Merges the prelude environment (the predefined functions) into the global environment's head and heap. */
   private static removePreludeEnv() {
     if (Layout.snapshotMode) {
       return;
@@ -453,7 +431,6 @@ export class Layout {
     const preludeEnv = preludeEnvNode.environment;
     const globalEnv = Layout.globalEnvNode.environment;
 
-    // Add bindings from prelude environment head to global environment head
     for (const [key, value] of Object.entries(preludeEnv.head)) {
       delete preludeEnv.head[key];
       globalEnv.head[key] = value;
@@ -462,7 +439,6 @@ export class Layout {
       }
     }
 
-    // Move objects from prelude environment heap to global environment heap
     for (const value of preludeEnv.heap.getHeap()) {
       Object.defineProperty(value, "environment", { value: globalEnv });
       if (isDataArray(value)) {
@@ -475,16 +451,13 @@ export class Layout {
       preludeEnv.heap.move(value, globalEnv.heap);
     }
 
-    // update globalEnvNode children
     Layout.globalEnvNode.resetChildren(preludeEnvNode.children);
 
-    // update the tail of each child's environment to point to the global environment
     Layout.globalEnvNode.children.forEach(node => {
       node.environment.tail = globalEnv;
     });
   }
 
-  /** remove any global functions not referenced elsewhere in the program */
   private static removeUnreferencedGlobalFns(): void {
     if (Layout.snapshotMode) {
       return;
@@ -562,7 +535,6 @@ export class Layout {
       }
     }
 
-    // add any arrays from the original heap to the new heap
     for (const item of Layout.globalEnvNode.environment.heap.getHeap()) {
       if (isDataArray(item)) {
         newHeap.add(item);
@@ -594,7 +566,6 @@ export class Layout {
     );
   }
 
-  /** initializes grid */
   private static initializeGrid(): void {
     this.levels = [];
     FrameComponent.clearMap();
@@ -626,20 +597,16 @@ export class Layout {
   }
 
   /**
-   * Returns the next environment nodes that should be rendered.
-   * When broom mode is on, dead environments are skipped and their children are promoted.
-   * Empty environments are also skipped to preserve existing behavior.
-   *
-   * @param nodes candidate nodes
+   * The next environment nodes to render. With broom mode on, dead environments are skipped and their children are
+   * promoted; empty environments are skipped too.
    */
   private static getVisibleChildren(nodes: EnvTreeNode[]): EnvTreeNode[] {
     const result: EnvTreeNode[] = [];
 
     const visit = (node: EnvTreeNode) => {
       const isLive = Layout.liveEnvIDs.has(node.environment.id);
-      // A bindingless frame is normally boring and safe to prune, but not when it's still the
-      // defining environment some live closure/array elsewhere draws its arrow to (#4380) — there
-      // would be nothing left for that arrow to point at.
+      // A bindingless frame is normally boring and safe to prune, but not when it is the defining environment of a live
+      // closure/array elsewhere: its arrow would have nothing to point at.
       // (Here, with Clear Unreachable Objects on, an empty frame goes even if a dead function or array is
       // homed in it: those are what the button clears.)
       // The program's frame is the exception: it is drawn even when empty.
@@ -661,8 +628,7 @@ export class Layout {
     return result;
   }
 
-  /** Creates an instance of the corresponding `Value` if it doesn't already exists,
-   *  else, returns the existing value */
+  /** Creates the `Value` for `data` unless it exists already. */
   static createValue(data: Data, reference: ReferenceType): Value {
     if (isUnassigned(data)) {
       assert(reference instanceof Binding);
@@ -840,9 +806,7 @@ export class Layout {
   };
 
   /**
-   * Calculates the required transformation for the stage given the scroll-container div scroll position.
-   * @param x x position of the scroll container
-   * @param y y position of the scroll container
+   * Calculates the transformation for the stage from the scroll position (`x`, `y`) of the scroll-container div.
    */
   private static handleScrollPosition(x: number, y: number) {
     if (!this.stageRef.current) {
@@ -875,11 +839,10 @@ export class Layout {
         y: (pointerY - stage.y()) / oldScale,
       };
 
-      // zoom in or zoom out
       const direction =
         typeof event != "boolean" ? (event.evt.deltaY > 0 ? -1 : 1) : event ? 1 : -1;
 
-      // Keep the zoom-in ceiling, but allow unlimited zooming out.
+      // Zooming in has a ceiling; zooming out has none.
       if (direction < 0 || oldScale < 3) {
         const newScale =
           direction > 0
@@ -963,7 +926,6 @@ export class Layout {
                     y={0}
                     width={Layout.width()}
                     height={Layout.height()}
-                    // fill={defaultBackgroundColor()}
                     key={Layout.key++}
                     listening={false}
                   />
@@ -1046,9 +1008,7 @@ export class Layout {
   }
 
   /**
-   * Get the cached x coordinate corresponding to the given environment id, and add offset.
-   * @param envId id of current component in the environment
-   * @returns coordinate of cached position, or undefined if it doesn't exist
+   * The cached x coordinate of the given environment id, plus offset; undefined if there is none.
    */
   static getGhostFrameX(envId: string): number | undefined {
     const cache = CseMachine.getMasterLayout();
@@ -1069,9 +1029,7 @@ export class Layout {
   }
 
   /**
-   * Get the cached y coordinate corresponding to the given environment id, and add offset.
-   * @param envId id of current component in the environment
-   * @returns coordinate of cached position, or undefined if it doesn't exist
+   * The cached y coordinate of the given environment id, plus offset; undefined if there is none.
    */
   static getGhostFrameY(envId: string): number | undefined {
     const cache = CseMachine.getMasterLayout();
@@ -1095,9 +1053,6 @@ export class Layout {
     return undefined;
   }
 
-  /**
-   * Reassign x coordinate of every frame to their predetermined position
-   */
   static applyFixedPositions() {
     if (!CseMachine.getMasterLayout()) {
       // shouldn't happen since getLayoutPositions is called before, but just in case
@@ -1108,7 +1063,6 @@ export class Layout {
       level.frames.forEach(frame => {
         const id = frame.environment.id;
 
-        // Get predetermined X and Y coordinates together
         if (cache.framesX.has(id) && cache.framesY.has(id)) {
           const fixedX = Layout.getGhostFrameX(id)!;
           const fixedY = Layout.getGhostFrameY(id)!;
@@ -1121,7 +1075,6 @@ export class Layout {
           });
         }
 
-        // get predetermined width
         if (cache.framesWidth.has(id)) {
           const fixedWidth = Layout.getGhostFrameWidth(id)!;
           // assuming current frame's width is bigger. Shouldn't happen but keep Seer happy
