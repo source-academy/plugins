@@ -130,7 +130,7 @@ function isFunction(x: any): x is Function {
 
 export function isBuiltInFn(data: Data): data is BuiltInFn {
   // Extra `environment` check for functions returned from `stream`
-  // TODO: remove if `stream` becomes a pre-defined function
+  // TODO(#276): remove if `stream` becomes a pre-defined function
   return isFunction(data) && !isClosure(data) && !{}.hasOwnProperty.call(data, "environment");
 }
 
@@ -149,7 +149,7 @@ export function isClosure(data: Data): data is Closure {
   );
 }
 
-// TODO: remove if `stream` becomes a pre-defined function
+// TODO(#276): remove if `stream` becomes a pre-defined function
 export function isStreamFn(data: Data): data is StreamFn {
   return isFunction(data) && !isClosure(data) && {}.hasOwnProperty.call(data, "environment");
 }
@@ -161,7 +161,7 @@ export function isGlobalFn(data: Data): data is GlobalFn {
 /**
  * Not a built-in or pre-defined function: a closure that is not predefined, or a stream function.
  *
- * TODO: remove checking for `isStreamFn` if `stream` becomes pre-defined
+ * TODO(#276): remove checking for `isStreamFn` if `stream` becomes pre-defined
  */
 export function isNonGlobalFn(data: Data): data is NonGlobalFn {
   return (isClosure(data) && !isPredefinedFn(data)) || isStreamFn(data);
@@ -214,7 +214,7 @@ export function isPrimitiveData(data: Data): data is Primitive {
   );
 }
 
-// TODO: remove this in the future once ES typings are updated to contain the new set functions
+// TODO(#277): remove this in the future once ES typings are updated to contain the new set functions
 type ExtendedSet<T> = Set<T> & {
   difference(other: Set<T>): Set<T>;
 };
@@ -440,7 +440,7 @@ export function computeFramesCoordChange(oldLevels: Level[], newLevels: Level[])
   // "oldLevels.length != newLevels.length is always due to deletion of levels with only dead frames."
   // This invariant may be violated if frames can migrate between levels.
   if (normalizedOldLevels.length !== newLevels.length) {
-    // TODO: Change console.error into throw new Error, and catch them upstream (eg at CseMachine.redraw()),
+    // TODO(#278): Change console.error into throw new Error, and catch them upstream (eg at CseMachine.redraw()),
     // with centralized error handling for all layout logic.
     console.error(
       "Level count mismatch for Clear Unreachable Objects animation, animation not played.",
@@ -663,7 +663,7 @@ export function getBodyText(data: Closure | GlobalFn | StreamFn): string {
     }
     return body;
   } else if (isStreamFn(data)) {
-    // TODO: remove if `stream` becomes pre-defined
+    // TODO(#276): remove if `stream` becomes pre-defined
     return "{\n  [implementation hidden]\n}";
   } else {
     return fnString.substring(fnString.indexOf("{"));
@@ -790,7 +790,7 @@ function copyOwnPropertyDescriptors(source: any, destination: any) {
   } else if (isArray(source) && isArray(destination)) {
     source.forEach((item, i) => copyOwnPropertyDescriptors(item, destination[i]));
   } else if (isEnvironment(source) && isEnvironment(destination)) {
-    // TODO: revisit this approach of copying the raw values and descriptors from source,
+    // TODO(#279): revisit this approach of copying the raw values and descriptors from source,
     // as this defeats the purpose of deep cloning by referencing the original values again.
     // Perhaps, there should be a new deep cloning function that also clones property descriptors.
 
@@ -804,7 +804,7 @@ function copyOwnPropertyDescriptors(source: any, destination: any) {
 /**
  * Creates a deep clone of `EnvTree`
  *
- * TODO: move this function to EnvTree class
+ * TODO(#279): move this function to EnvTree class
  * so we can invoke like so: environmentTree.deepCopy()
  */
 export function deepCopyTree(value: EnvTree): EnvTree {

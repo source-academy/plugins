@@ -130,7 +130,7 @@ abstract class BaseAnimationComponent<
     return new Promise(resolve => {
       // Note: this.ref.current being undefined could also result from not calling the draw
       // function of this animation component.
-      // TODO: find a better way to detect the animation component not being drawn
+      // TODO(#280): find a better way to detect the animation component not being drawn
       if (this.isDestroyed || Object.keys(to).length === 0 || !this.ref.current) {
         resolve();
         return;
