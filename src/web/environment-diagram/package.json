@@ -20,7 +20,7 @@
   "dependencies": {
     "@sourceacademy/common-cse-machine": "workspace:*",
     "astring": "^1.9.0",
-    "lodash-es": "^4.18.1"
+    "es-toolkit": "^1.53.2"
   },
   "devDependencies": {
     "@blueprintjs/core": "^6.0.0",
@@ -29,7 +29,6 @@
     "@testing-library/jest-dom": "^7.0.0",
     "@testing-library/react": "^16.3.2",
     "@types/estree": "^1.0.5",
-    "@types/lodash-es": "^4.17.12",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "canvas": "^3.1.0",
