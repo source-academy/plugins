@@ -1,0 +1,46 @@
+{
+  "name": "@sourceacademy/web-template",
+  "version": "0.0.1",
+  "description": "",
+  "scripts": {
+    "build": "rollup -c",
+    "prepack": "yarn build"
+  },
+  "license": "Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "dist/index.cjs",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "peerDependencies": {
+    "@sourceacademy/common-tabs": "^0.0.0",
+    "@sourceacademy/conductor": "^1.0.0",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@blueprintjs/icons": "^6.0.0",
+    "@rollup/plugin-commonjs": "^29.0.3",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-terser": "^1.0.0",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "@sourceacademy/common-tabs": "workspace:^",
+    "@sourceacademy/conductor": "^1.0.0",
+    "@types/react": "^19.2.17",
+    "react": "^19.0.0",
+    "rollup": "^4.60.2",
+    "tslib": "^2.8.1",
+    "typescript": "^6.0.3",
+    "vitest": "^5.0.0"
+  }
+}

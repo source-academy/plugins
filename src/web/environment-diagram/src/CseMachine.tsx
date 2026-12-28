@@ -39,7 +39,7 @@ export default class CseMachine {
   public static printLiveLayoutCache: LayoutCache | null = null;
   public static usedBuiltInNames = new Set<string>();
   private static printableMode: boolean = false;
-  private static controlStash: boolean = false; // TODO: discuss if the default should be true
+  private static controlStash: boolean = false; // TODO(#283): discuss if the default should be true
   private static stackTruncated: boolean = false;
   private static centerAlignment: boolean = false;
   private static arrowOriginFilters: ArrowOriginFilters = {

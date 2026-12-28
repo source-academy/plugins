@@ -1,6 +1,6 @@
 {
   "name": "plugins",
-  "packageManager": "yarn@4.18.1",
+  "packageManager": "yarn@4.19.0",
   "engines": {
     "node": ">=24.11.0"
   },
@@ -16,14 +16,17 @@
     "test": "vitest run",
     "test-coverage": "vitest run --coverage",
     "test:dev": "vitest",
-    "lint": "eslint --concurrency=auto src",
+    "lint": "eslint --concurrency=auto src && node --test eslint-rules/todo-needs-issue.test.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,json,js,mjs}\"",
-    "format:ci": "prettier --list-different \"**/*.{ts,tsx,json,js,mjs}\""
+    "format:ci": "prettier --list-different \"**/*.{ts,tsx,json,js,mjs}\"",
+    "template": "tsx lib/templates/cli.ts",
+    "template:smoke": "tsx lib/templates/smoke.ts"
   },
   "devDependencies": {
     "@changesets/cli": "^3.0.0",
-    "@sourceacademy/conductor": "^0.8.0",
-    "@sourceacademy/plugin-directory": "https://github.com/source-academy/plugin-directory.git#0.0.6",
+    "@inquirer/prompts": "^8.5.2",
+    "@sourceacademy/conductor": "^1.0.0",
+    "@sourceacademy/language-directory": "https://github.com/source-academy/language-directory.git#0.2.1",
     "@types/node": "^24",
     "@vitest/coverage-istanbul": "^5.0.0",
     "canvas": "^3.1.0",
@@ -51,5 +54,8 @@
     "canvas": {
       "built": true
     }
+  },
+  "resolutions": {
+    "node-gyp": "^13.2.0"
   }
 }

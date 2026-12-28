@@ -1,7 +1,7 @@
 {
   "name": "@sourceacademy/runner-e-stepper",
-  "version": "0.0.3",
-  "packageManager": "yarn@4.18.1",
+  "version": "0.1.0",
+  "packageManager": "yarn@4.19.0",
   "description": "Language-agnostic runner plugin for the Source Academy environment stepper (e-stepper)",
   "scripts": {
     "build": "rollup -c",
@@ -26,8 +26,8 @@
   "peerDependencies": {
     "@sourceacademy/common-e-stepper": ">=0.0.0",
     "@sourceacademy/common-stepper": ">=0.1.1",
-    "@sourceacademy/conductor": "^0.8.0",
-    "@sourceacademy/runner-stepper": ">=0.1.1"
+    "@sourceacademy/conductor": "^1.0.0",
+    "@sourceacademy/runner-stepper": ">=0.2.0"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "^16.0.3",
@@ -35,7 +35,7 @@
     "@rollup/plugin-typescript": "^12.3.0",
     "@sourceacademy/common-e-stepper": "workspace:*",
     "@sourceacademy/common-stepper": "workspace:*",
-    "@sourceacademy/conductor": "^0.8.0",
+    "@sourceacademy/conductor": "^1.0.0",
     "@sourceacademy/runner-stepper": "workspace:*",
     "@types/jest": "^30.0.0",
     "jest": "^30.4.2",

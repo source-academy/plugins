@@ -236,8 +236,12 @@ export class GenericArrow<Source extends IVisible, Target extends IVisible>
       this.arrowHeadRef.current.pointerWidth(Config.ArrowHeadSize);
       this.arrowHeadRef.current.pointerLength(Config.ArrowHeadSize);
     }
-    this.source.setArrowSourceNormalStyle?.();
-    this.target?.setArrowSourceNormalStyle?.();
+    if (!arrowSelection.isEndpointSelected(this.source)) {
+      this.source.setArrowSourceNormalStyle?.();
+    }
+    if (this.target && !arrowSelection.isEndpointSelected(this.target)) {
+      this.target.setArrowSourceNormalStyle?.();
+    }
   }
 
   onClick = (e: KonvaEventObject<MouseEvent>) => {

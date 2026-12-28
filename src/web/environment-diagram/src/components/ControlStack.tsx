@@ -131,7 +131,7 @@ export class ControlStack extends Visible implements IHoverable {
  * @param command A ControlItem
  * @returns true if the ControlItem is an instruction and false otherwise.
  */
-export const isInstr = (command: ControlItem): command is Instr => {
+const isInstr = (command: ControlItem): command is Instr => {
   return (command as Instr).instrType !== undefined;
 };
 

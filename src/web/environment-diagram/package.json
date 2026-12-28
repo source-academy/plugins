@@ -2,7 +2,7 @@
   "name": "@sourceacademy/web-environment-diagram",
   "version": "0.0.0",
   "private": true,
-  "packageManager": "yarn@4.18.1",
+  "packageManager": "yarn@4.19.0",
   "description": "The environment diagram of the CSE machine (frames, bindings, values, arrows, control and stash) as a library, drawn from CseSnapshots. Not a plugin: web plugins list it as a devDependency and their bundles inline it.",
   "scripts": {
     "build": "tsc --noEmit -p ."
@@ -32,7 +32,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "canvas": "^3.1.0",
-    "js-slang": "^1.0.0",
+    "js-slang": "^2.0.0",
     "jsdom": "^30.0.0",
     "konva": "^10.0.0",
     "react": "^19.0.0",

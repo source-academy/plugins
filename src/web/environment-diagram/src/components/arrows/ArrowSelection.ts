@@ -23,6 +23,12 @@ class ArrowSelectionManager {
   isSelected(arrow: GenericArrow<IVisible, IVisible>): boolean {
     return this.selectedArrow === arrow;
   }
+
+  /** Whether `node` is the source or target of the currently selected arrow. */
+  isEndpointSelected(node: IVisible): boolean {
+    const selected = this.selectedArrow;
+    return selected !== null && (selected.source === node || selected.target === node);
+  }
 }
 
 export const arrowSelection = new ArrowSelectionManager();

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
-import { runInContext } from "js-slang/dist/";
 import createContext from "js-slang/dist/createContext";
+import { runFiles } from "js-slang/dist/runner";
 import { expect, test } from "vitest";
 
 import { Binding } from "./components/Binding";
@@ -16,6 +16,12 @@ import { Layout } from "./CseMachineLayout";
 import type { Env, EnvTree } from "./CseMachineTypes";
 import { isMainReference } from "./CseMachineUtils";
 import type { Control, Stash } from "./CseRenderTypes";
+
+const runCode = (
+  code: string,
+  context: Parameters<typeof runFiles>[2],
+  options: Parameters<typeof runFiles>[3],
+) => runFiles({ "/default.js": code }, "/default.js", context, options);
 
 function isArray(x: any): x is any[] {
   return Array.isArray(x);
@@ -92,7 +98,7 @@ const codeSamples = [
 codeSamples.forEach((code, idx) => {
   test("CSE Machine calculates correct layout for code sample " + idx, async () => {
     const context = createContext(4);
-    await runInContext(code, context);
+    await runCode(code, context, { executionMethod: "cse-machine" });
     Layout.setContext(
       context.runtime.environmentTree as unknown as EnvTree,
       context.runtime.control! as unknown as Control,
@@ -256,7 +262,7 @@ codeSamplesControlStash.forEach(codeSample => {
       CseMachine.toggleControlStash();
     }
     const context = createContext(4);
-    await runInContext(code, context, { executionMethod: "cse-machine", envSteps: currentStep });
+    await runCode(code, context, { executionMethod: "cse-machine", envSteps: currentStep });
     Layout.setContext(
       context.runtime.environmentTree as unknown as EnvTree,
       context.runtime.control! as unknown as Control,
@@ -300,7 +306,9 @@ test("clearRenderedLayouts preserves used built-in names", () => {
 
 test('the legacy non-conductor (real js-slang) path keeps js-slang\'s own "Global"/"Program" frame names', async () => {
   const context = createContext(4);
-  await runInContext("function f() { return 1; } f(); debugger;", context);
+  await runCode("function f() { return 1; } f(); debugger;", context, {
+    executionMethod: "cse-machine",
+  });
 
   // Layout.snapshotMode is left false here (unlike the Python/Conductor path in
   // CseSnapshotAdapter.test.ts), matching the removed non-Conductor evalCodeSaga branch: it calls Layout.setContext directly from a real js-slang EnvTree, never through
