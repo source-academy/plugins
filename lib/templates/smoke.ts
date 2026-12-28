@@ -42,6 +42,7 @@ try {
     await generateTemplate(plugin);
   }
   yarn("install");
+  yarn("constraints");
   for (const { location, name, type } of plugins) {
     const folder = `src/${location}/${name}`;
     yarn("workspace", `@sourceacademy/${location}-${name}`, "run", "build");

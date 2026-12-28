@@ -39,5 +39,10 @@
   },
   "dependencies": {
     "py-slang": "github:proto-aiken-13/py-slang#branch-ev3-engine"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/source-academy/plugins.git",
+    "directory": "src/runner/test"
   }
 }

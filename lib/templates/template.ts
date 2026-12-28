@@ -45,7 +45,9 @@ export async function generateTemplate({ location, type, name, description, plug
   packageJSON.name = `@sourceacademy/${location}-${name}`;
   packageJSON.description = description;
   // Taken from the repository, so that the templates cannot fall behind it.
-  packageJSON.packageManager = (await readJSON(pathlib.join(root, "package.json"))).packageManager;
+  const rootPackageJSON = await readJSON(pathlib.join(root, "package.json"));
+  packageJSON.packageManager = rootPackageJSON.packageManager;
+  packageJSON.repository = { ...rootPackageJSON.repository, directory: `src/${location}/${name}` };
   if (packageJSON.peerDependencies?.["@sourceacademy/common-tabs"]) {
     const tabs = await readJSON(pathlib.join(root, "src", "common", "tabs", "package.json"));
     packageJSON.peerDependencies["@sourceacademy/common-tabs"] = `^${tabs.version}`;
