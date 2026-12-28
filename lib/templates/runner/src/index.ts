@@ -1,17 +1,28 @@
-import type { IPlugin, IChannel, IConduit } from "@sourceacademy/conductor/conduit";
+import {
+  checkIsPluginClass,
+  type IChannel,
+  type IConduit,
+  type IPlugin,
+} from "@sourceacademy/conductor/conduit";
+
+export const PLUGIN_ID = "__PLUGIN_ID__";
+export const CHANNEL_ID = "__CHANNEL_ID__";
+
 export abstract class PluginName implements IPlugin {
-  readonly id: string = "__plugin_id";
-  static readonly channelAttach = ["__channel_id"];
-  private readonly __testChannel: IChannel<string>;
+  readonly id: string = PLUGIN_ID;
+  static readonly channelAttach = [CHANNEL_ID];
+  private readonly __channel: IChannel<string>;
+
   constructor(
     _conduit: IConduit,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    [testChannel]: IChannel<any>[],
+    [channel]: IChannel<any>[],
   ) {
-    this.__testChannel = testChannel;
-    this.__testChannel.subscribe(message => {
+    this.__channel = channel;
+    this.__channel.subscribe(message => {
       console.log(message);
     });
-    this.__testChannel.send("ping");
+    this.__channel.send("ping");
   }
 }
+checkIsPluginClass(PluginName);

@@ -1,3 +1,6 @@
+export type Location = "runner" | "common" | "web";
+export type PluginType = "installable" | "external";
+
 export function validateName(value: string) {
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(value)) {
     return "Please enter a valid name in kebab-case (lowercase letters, numbers, and hyphens only)";
@@ -15,15 +18,11 @@ export function validatePluginName(value: string) {
   return true;
 }
 
-export function generateDefaultPluginName(name: string, location: string, type: string) {
-  return type == "installable"
-    ? "Base"
-    : "" +
-        name
-          .split("-")
-          .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-          .join("") +
-        location.charAt(0).toUpperCase() +
-        location.slice(1) +
-        "Plugin";
+export function toWords(name: string) {
+  return name.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1));
+}
+
+export function generateDefaultPluginName(name: string, location: Location, type: PluginType) {
+  const base = type === "installable" ? "Base" : "";
+  return `${base}${toWords(name).join("")}${toWords(location).join("")}Plugin`;
 }

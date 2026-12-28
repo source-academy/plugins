@@ -1,1 +1,3 @@
-export type TestMessage = "ping" | "pong";
+export const CHANNEL_ID = "__CHANNEL_ID__";
+
+export type Message = "ping" | "pong";

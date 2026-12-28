@@ -1,11 +1,10 @@
 {
   "extends": "../tsconfig.json",
-  "exclude": ["./dist"],
+  "exclude": ["./dist", "**/__tests__"],
   "include": ["./src"],
   "compilerOptions": {
     "declaration": true,
     "outDir": "./dist",
-    "rootDir": "./src",
-    "jsx": "react-jsx"
+    "rootDir": "./src"
   }
 }

@@ -22,6 +22,7 @@ jobs:
       - run: yarn run format:ci
       - run: yarn run lint
       - run: yarn run test-coverage
+      - run: yarn run template:smoke
       - name: Coveralls
         uses: coverallsapp/github-action@v2
         with:
