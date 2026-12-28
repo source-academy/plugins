@@ -7,5 +7,10 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": []
+  "ignore": [
+    "@sourceacademy/web-stepper",
+    "@sourceacademy/web-e-stepper",
+    "@sourceacademy/web-data-visualizer",
+    "@sourceacademy/web-cse-machine"
+  ]
 }

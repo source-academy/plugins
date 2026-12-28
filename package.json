@@ -1,6 +1,9 @@
 {
   "name": "plugins",
-  "packageManager": "yarn@4.12.0",
+  "packageManager": "yarn@4.19.0",
+  "engines": {
+    "node": ">=24.11.0"
+  },
   "workspaces": [
     "src/common/*/",
     "src/runner/*/",
@@ -13,35 +16,46 @@
     "test": "vitest run",
     "test-coverage": "vitest run --coverage",
     "test:dev": "vitest",
-    "lint": "eslint --concurrency=auto src",
+    "lint": "eslint --concurrency=auto src && node --test eslint-rules/todo-needs-issue.test.mjs",
     "format": "prettier --write \"**/*.{ts,tsx,json,js,mjs}\"",
     "format:ci": "prettier --list-different \"**/*.{ts,tsx,json,js,mjs}\"",
     "template": "tsx lib/templates/template.ts"
   },
   "devDependencies": {
-    "@changesets/cli": "^2.31.0",
-    "@sourceacademy/conductor": "^0.3.0",
-    "@sourceacademy/plugin-directory": "source-academy/plugin-directory#main",
-    "@types/node": "^25.9.1",
-    "@vitest/coverage-istanbul": "^4.1.9",
+    "@changesets/cli": "^3.0.0",
+    "@sourceacademy/conductor": "^1.0.0",
+    "@sourceacademy/language-directory": "https://github.com/source-academy/language-directory.git#0.2.1",
+    "@types/node": "^24",
+    "@vitest/coverage-istanbul": "^5.0.0",
+    "canvas": "^3.1.0",
     "commander": "^15.0.0",
     "eslint": "^10.0.3",
     "eslint-config-prettier": "^10.1.8",
+    "jsdom": "^30.0.0",
     "prettier": "^3.8.1",
     "tsx": "^4.22.3",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.57.1",
-    "vitest": "^4.1.9"
+    "vite": "^8.0.0",
+    "vitest": "^5.0.0"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/source-academy/plugins.git"
   },
-  "license": "ISC",
+  "license": "Apache-2.0",
   "bugs": {
     "url": "https://github.com/source-academy/plugins/issues"
   },
   "homepage": "https://github.com/source-academy/plugins#readme",
+  "dependenciesMeta": {
+    "canvas": {
+      "built": true
+    }
+  },
+  "resolutions": {
+    "node-gyp": "^13.2.0"
+  },
   "dependencies": {
     "@inquirer/prompts": "^8.5.2"
   }

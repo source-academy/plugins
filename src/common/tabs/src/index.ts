@@ -14,6 +14,17 @@ export type Tab = {
   body: React.ReactElement | null;
   id: string;
   disabled?: boolean;
+  /**
+   * Whether the host hides its own REPL while this tab is the selected one. For a tab that shows the
+   * program's output itself, such as a stepper, which has no use for a second place to type and
+   * print. Defaults to `false`.
+   */
+  hidesRepl?: boolean;
+  /**
+   * Whether the user can resize the host's side content while this tab is selected. Defaults to
+   * `true`; `false` for a tab whose layout depends on the space it was given, such as a stepper.
+   */
+  resizable?: boolean;
 };
 
 export interface ITabService {
@@ -32,12 +43,52 @@ export interface ITabService {
 
   /**
    * The showTab method is used to display a tab that has been registered with the tab service. The tab is identified by its id, which is passed as an argument to the method. When the showTab method is called, the tab service will render the corresponding tab component with the arguments that were passed in when the tab was registered. This allows for dynamic rendering of tabs based on the arguments passed in.
+   *
+   * This also focuses the tab (makes it the currently-selected one) — appropriate when a plugin
+   * decides on its own, mid-session, that the student should be looking at it right now (e.g. a
+   * sound module the moment it starts playing/recording). Use {@link revealTab} instead when a tab
+   * should simply become available in the tab bar without stealing focus from whatever the student
+   * is currently looking at (e.g. when the plugin first loads).
    * @param id The id of the tab to be displayed. This should correspond to the id of a tab that has been registered with the tab service.
    */
   showTab(id: string): void;
 
   /**
+   * Makes a registered tab visible in the tab bar without changing which tab is currently selected —
+   * the visible-but-unfocused counterpart to {@link showTab}.
+   * @param id The id of the tab to reveal. This should correspond to the id of a tab that has been registered with the tab service.
+   */
+  revealTab(id: string): void;
+
+  /**
    * The hideTab method is used to hide a tab that is currently being displayed. The tab is identified by its id, which is passed as an argument to the method. When the hideTab method is called, the tab service will stop rendering the corresponding tab component, effectively hiding it from view. This allows for dynamic hiding of tabs based on user interactions or other events.
    */
   hideTab(id: string): void;
+}
+
+/**
+ * A range of lines of the editor: the first and the last, 1-based and inclusive, as the editor shows
+ * them. Columns are not part of it; they can be added as an optional field.
+ */
+export type LineRange = readonly [first: number, last: number];
+
+/** What a host offers a plugin to do with the editor. */
+export interface IEditorService {
+  /**
+   * Marks lines of the editor, replacing what was marked before; no lines removes the highlight.
+   * It is the editor's one highlight, and how it looks is the host's to decide, in its own theme.
+   * A plugin clears what it has marked when it no longer applies.
+   * @param lines The lines to mark.
+   */
+  highlight(lines: readonly LineRange[]): void;
+}
+
+/**
+ * The host contract: what a host may offer a plugin that contributes a tab, apart from the tab
+ * service. It is for every visualizer and names no tool and no language. Every service is optional,
+ * so a plugin works with a host that offers none of them, a host that offers them works with a
+ * plugin that uses none, and the contract grows by adding members.
+ */
+export interface IHostContract {
+  readonly editor?: IEditorService;
 }

@@ -3,7 +3,8 @@ import packageJSON from "../package.json" with { type: "json" };
 import fs, { readFile, writeFile } from "fs/promises";
 import { spawn } from "child_process";
 import pathlib from "path";
-import type { IPluginDefinition } from "@sourceacademy/plugin-directory/dist/types/IPluginDefinition.js";
+import { plugins as directoryPlugins } from "@sourceacademy/language-directory/dist/plugins.js";
+import type { IPluginDefinition } from "@sourceacademy/language-directory/dist/types/IPluginDefinition.js";
 import process from "process";
 const program = new Command();
 interface Manifest {
@@ -12,6 +13,13 @@ interface Manifest {
 
 const globalManifest: Record<string, Record<string, Manifest>> = {};
 const pluginDirectory: Record<string, IPluginDefinition> = {};
+
+// The side-content tab that a plugin contributes is described in @sourceacademy/language-directory (its plugins),
+// not in the plugin's folder, so the generated directory takes it from there: without it, hosts
+// that read the deployed directory.json (the frontend) do not know that a plugin has a tab.
+const tabs = new Map(
+  directoryPlugins.flatMap(plugin => (plugin.tab ? [[plugin.id, plugin.tab]] : [])),
+);
 
 /**
  * Generates the manifest files for each plugin and updates the changeset config to ignore non-installable plugins.
@@ -46,10 +54,21 @@ async function generateManifest() {
             id: folderName,
             name: folderName,
             description: packageJSONFile.description,
+            ...(tabs.has(folderName) ? { tab: tabs.get(folderName) } : {}),
             resolutions: {},
           };
+          // Use the plugin's own declared entry point rather than assuming ".js": external
+          // plugins can emit ".mjs" (e.g. the stepper's wrap.mjs produces real ESM for native
+          // `import()`), and a mismatch here silently 404s for anyone resolving the plugin.
+          // package.json is untyped JSON, so guard against main/module being non-string (e.g. an
+          // object, from a more complex export config) before handing them to pathlib.basename.
+          const mainEntry =
+            typeof packageJSONFile.main === "string" ? packageJSONFile.main : undefined;
+          const moduleEntry =
+            typeof packageJSONFile.module === "string" ? packageJSONFile.module : undefined;
+          const entryFile = pathlib.basename(mainEntry ?? moduleEntry ?? "index.js");
           pluginDirectory[folderName].resolutions[pluginType] =
-            "./" + pluginType + "/" + folderName + "/index.js";
+            "./" + pluginType + "/" + folderName + "/" + entryFile;
         }
       }
       globalManifest[pluginType] = manifest;
@@ -80,6 +99,9 @@ async function generateManifest() {
 async function spawnPromise(...args: Parameters<typeof spawn>) {
   return new Promise<void>((resolve, reject) => {
     const child = spawn(...args);
+    child.on("error", err => {
+      reject(err);
+    });
     child.on("close", code => {
       if (code === 0) {
         resolve();
