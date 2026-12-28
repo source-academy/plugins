@@ -5,9 +5,7 @@
   "description": "Language-agnostic runner plugin for the Source Academy environment stepper (e-stepper)",
   "scripts": {
     "build": "rollup -c",
-    "prepack": "yarn build",
-    "test": "jest",
-    "test-coverage": "jest --coverage"
+    "prepack": "yarn build"
   },
   "license": "Apache-2.0",
   "files": [
@@ -37,10 +35,7 @@
     "@sourceacademy/common-stepper": "workspace:*",
     "@sourceacademy/conductor": "^1.0.0",
     "@sourceacademy/runner-stepper": "workspace:*",
-    "@types/jest": "^30.0.0",
-    "jest": "^30.4.2",
     "rollup": "^4.60.2",
-    "ts-jest": "^29.4.11",
     "tslib": "^2.8.1",
     "typescript": "^6.0.3"
   }
