@@ -5,9 +5,7 @@
   "description": "Shared, language-agnostic protocol for the Source Academy environment stepper (e-stepper) plugin pair",
   "scripts": {
     "build": "rollup -c",
-    "prepack": "yarn build",
-    "test": "jest",
-    "test-coverage": "jest --coverage"
+    "prepack": "yarn build"
   },
   "license": "Apache-2.0",
   "files": [
@@ -33,11 +31,13 @@
     "@rollup/plugin-typescript": "^12.3.0",
     "@sourceacademy/common-cse-machine": "workspace:*",
     "@sourceacademy/common-stepper": "workspace:*",
-    "@types/jest": "^30.0.0",
-    "jest": "^30.4.2",
     "rollup": "^4.60.2",
-    "ts-jest": "^29.4.11",
     "tslib": "^2.8.1",
     "typescript": "^6.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/source-academy/plugins.git",
+    "directory": "src/common/e-stepper"
   }
 }
