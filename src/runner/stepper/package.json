@@ -38,5 +38,10 @@
     "ts-jest": "^29.4.11",
     "tslib": "^2.8.1",
     "typescript": "^6.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/source-academy/plugins.git",
+    "directory": "src/runner/stepper"
   }
 }
