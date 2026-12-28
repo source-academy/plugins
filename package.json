@@ -51,5 +51,8 @@
     "canvas": {
       "built": true
     }
+  },
+  "resolutions": {
+    "node-gyp": "^13.2.0"
   }
 }
