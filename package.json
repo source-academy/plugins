@@ -1,6 +1,6 @@
 {
   "name": "plugins",
-  "packageManager": "yarn@4.18.1",
+  "packageManager": "yarn@4.19.0",
   "engines": {
     "node": ">=24.11.0"
   },
@@ -23,7 +23,7 @@
   "devDependencies": {
     "@changesets/cli": "^3.0.0",
     "@sourceacademy/conductor": "^1.0.0",
-    "@sourceacademy/language-directory": "https://github.com/source-academy/language-directory.git#0.1.0",
+    "@sourceacademy/language-directory": "https://github.com/source-academy/language-directory.git#0.2.1",
     "@types/node": "^24",
     "@vitest/coverage-istanbul": "^5.0.0",
     "canvas": "^3.1.0",
