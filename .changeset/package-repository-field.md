@@ -15,7 +15,6 @@
 "@sourceacademy/runner-e-stepper": patch
 "@sourceacademy/runner-editor-commands": patch
 "@sourceacademy/runner-module-loader": patch
-"@sourceacademy/runner-remote-execution": patch
 "@sourceacademy/runner-stepper": patch
 "@sourceacademy/runner-test": patch
 "@sourceacademy/web-autocomplete": patch
