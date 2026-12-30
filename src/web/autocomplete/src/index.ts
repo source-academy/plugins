@@ -12,6 +12,7 @@ import {
   SYNTAX_CHANNEL_ID,
   WEB_PLUGIN_ID,
   type AnalysisCapabilities,
+  type AnalysisHover,
   type AnalysisMessage,
   type AnalysisPosition,
   type AnalysisRange,
@@ -117,13 +118,24 @@ export abstract class BaseAutoCompleteWebPlugin implements IPlugin {
     return response?.type === "response" && response.kind === "definition" ? response.range : null;
   }
 
+  /**
+   * The documentation of the name at `position`. `null` if there is none, if the runner does not
+   * provide it, or if it could not answer.
+   * @param code The current code in the editor.
+   * @param position The position of the pointer (0-based).
+   */
+  async hover(code: string, position: AnalysisPosition): Promise<AnalysisHover | null> {
+    const response = await this.__askAnalysis("hover", code, position);
+    return response?.type === "response" && response.kind === "hover" ? response.hover : null;
+  }
+
   private async __askRanges(
     kind: "occurrences" | "scope",
     code: string,
     position: AnalysisPosition,
   ): Promise<AnalysisRange[]> {
     const response = await this.__askAnalysis(kind, code, position);
-    return response?.type === "response" && response.kind !== "definition" ? response.ranges : [];
+    return response?.type === "response" && "ranges" in response ? response.ranges : [];
   }
 
   /** The runner's answer to a request, or `undefined` without asking if it does not provide it. */

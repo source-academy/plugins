@@ -53,7 +53,12 @@ const range = (line: number, from: number, to: number): AnalysisRange => ({
   end: { line, character: to },
 });
 const at = { line: 3, character: 5 };
-const all: AnalysisCapabilities = { occurrences: true, definition: true, scope: true };
+const all: AnalysisCapabilities = {
+  occurrences: true,
+  definition: true,
+  scope: true,
+  hover: true,
+};
 
 class TestWeb extends BaseAutoCompleteWebPlugin {
   announced: AnalysisCapabilities[] = [];
@@ -117,7 +122,7 @@ test("knows nothing of the capabilities until the runner has announced them", ()
 test("is told again when the runner announces anew", () => {
   const { plugin, runnerAnalysis } = attach();
   runnerAnalysis.send({ type: "capabilities", capabilities: all });
-  const fewer = { occurrences: true, definition: false, scope: false };
+  const fewer = { occurrences: true, definition: false, scope: false, hover: false };
   runnerAnalysis.send({ type: "capabilities", capabilities: fewer });
 
   expect(plugin.analysisCapabilities).toEqual(fewer);
@@ -138,7 +143,7 @@ test("does not ask a runner for an analysis that it has said that it does not pr
   const { plugin, runnerAnalysis, heard } = attach();
   runnerAnalysis.send({
     type: "capabilities",
-    capabilities: { occurrences: true, definition: false, scope: false },
+    capabilities: { occurrences: true, definition: false, scope: false, hover: false },
   });
   heard.length = 0;
 
@@ -265,4 +270,22 @@ test("a plugin made with the two channels that it had before still works", async
 
   expect(plugin.analysisCapabilities).toBeUndefined();
   expect(await plugin.occurrences("x", at)).toEqual([]);
+});
+
+test("asks for the documentation at a position", async () => {
+  const { plugin, runnerAnalysis, answer } = attach();
+  const docs = { range: range(0, 0, 4), docHTML: "<h4>head(p)</h4>" };
+  runnerAnalysis.send({ type: "capabilities", capabilities: all });
+  answer(({ requestId }) => [{ type: "response", requestId, kind: "hover", hover: docs }]);
+
+  await expect(plugin.hover("head", at)).resolves.toEqual(docs);
+});
+
+test("does not ask a runner that has not said that it provides hover", async () => {
+  const { plugin, runnerAnalysis, heard } = attach();
+  runnerAnalysis.send({ type: "capabilities", capabilities: { ...all, hover: false } });
+  heard.length = 0;
+
+  await expect(plugin.hover("head", at)).resolves.toBeNull();
+  expect(heard).toEqual([]);
 });

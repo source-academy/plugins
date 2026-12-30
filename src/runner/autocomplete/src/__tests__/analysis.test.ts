@@ -114,7 +114,7 @@ test("announces on attach which analyses it provides", () => {
   expect(attach(AnalysingRunner).heard).toEqual([
     {
       type: "capabilities",
-      capabilities: { occurrences: true, definition: true, scope: true },
+      capabilities: { occurrences: true, definition: true, scope: true, hover: false },
     },
   ]);
 });
@@ -128,7 +128,7 @@ test("provides only the analyses that it defines", () => {
   expect(attach(OccurrencesOnly).heard).toEqual([
     {
       type: "capabilities",
-      capabilities: { occurrences: true, definition: false, scope: false },
+      capabilities: { occurrences: true, definition: false, scope: false, hover: false },
     },
   ]);
 });
@@ -137,7 +137,7 @@ test("a runner that defines none announces that it provides none", () => {
   expect(attach(PlainRunner).heard).toEqual([
     {
       type: "capabilities",
-      capabilities: { occurrences: false, definition: false, scope: false },
+      capabilities: { occurrences: false, definition: false, scope: false, hover: false },
     },
   ]);
 });
@@ -149,7 +149,7 @@ test("announces again when asked", () => {
   expect(heard).toEqual([
     {
       type: "capabilities",
-      capabilities: { occurrences: true, definition: true, scope: true },
+      capabilities: { occurrences: true, definition: true, scope: true, hover: false },
     },
   ]);
 });
@@ -205,6 +205,41 @@ test("says that it could not answer, instead of leaving the request pending", ()
   expect(heard).toEqual([
     { type: "error", requestId: 7, message: "does not parse" },
     { type: "error", requestId: 8, message: 'The analysis "scope" is not provided.' },
+  ]);
+});
+
+test("answers hover requests, if it defines hover", () => {
+  const docs = { range: range(0, 0, 4), docHTML: "<h4>head(p)</h4>" };
+  class Hovering extends PlainRunner {
+    hover(_code: string, position: AnalysisPosition) {
+      return position.line === 0 ? docs : null;
+    }
+  }
+  const { webAnalysis, heard } = attach(Hovering);
+  expect(heard).toEqual([
+    {
+      type: "capabilities",
+      capabilities: { occurrences: false, definition: false, scope: false, hover: true },
+    },
+  ]);
+  heard.length = 0;
+
+  for (const [requestId, line] of [
+    [1, 0],
+    [2, 1],
+  ]) {
+    webAnalysis.send({
+      type: "request",
+      requestId,
+      kind: "hover",
+      code: "head",
+      position: { line, character: 0 },
+    });
+  }
+
+  expect(heard).toEqual([
+    { type: "response", requestId: 1, kind: "hover", hover: docs },
+    { type: "response", requestId: 2, kind: "hover", hover: null },
   ]);
 });
 
