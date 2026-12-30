@@ -39,4 +39,4 @@ import type { ModuleLoaderMessage } from '@sourceacademy/common-module-loader';
 ## Further reading
 - To load a module, use [`@sourceacademy/runner-module-loader`](https://github.com/source-academy/plugins/tree/main/src/runner/module-loader)
 - To provide the module directory URL, use [`@sourceacademy/web-module-loader`](https://github.com/source-academy/plugins/tree/main/src/web/module-loader)
-- The [plugins wiki](https://github.com/source-academy/plugins/wiki) covers how Conductor plugins communicate
+- The [plugin development guide](https://github.com/source-academy/plugins/blob/main/docs/development.md) covers how Conductor plugins communicate
