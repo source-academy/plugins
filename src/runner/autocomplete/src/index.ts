@@ -12,6 +12,7 @@ import {
   RUNNER_PLUGIN_ID,
   SYNTAX_CHANNEL_ID,
   type AnalysisCapabilities,
+  type AnalysisHover,
   type AnalysisMessage,
   type AnalysisPosition,
   type AnalysisRange,
@@ -84,6 +85,14 @@ export abstract class BaseAutoCompleteRunnerPlugin implements IPlugin {
    */
   scope?(code: string, position: AnalysisPosition): AnalysisRange[];
 
+  /**
+   * The documentation of the name at `position`, or `null` if there is none to show. Define it to
+   * provide the `hover` analysis.
+   * @param code The current code in the editor.
+   * @param position The position of the pointer (0-based).
+   */
+  hover?(code: string, position: AnalysisPosition): AnalysisHover | null;
+
   constructor(
     _conduit: IConduit,
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -151,6 +160,7 @@ export abstract class BaseAutoCompleteRunnerPlugin implements IPlugin {
       occurrences: typeof this.occurrences === "function",
       definition: typeof this.definition === "function",
       scope: typeof this.scope === "function",
+      hover: typeof this.hover === "function",
     };
   }
 
@@ -162,6 +172,9 @@ export abstract class BaseAutoCompleteRunnerPlugin implements IPlugin {
       }
       if (kind === "definition") {
         return { type: "response", requestId, kind, range: this.definition!(code, position) };
+      }
+      if (kind === "hover") {
+        return { type: "response", requestId, kind, hover: this.hover!(code, position) };
       }
       const ranges =
         kind === "occurrences" ? this.occurrences!(code, position) : this.scope!(code, position);

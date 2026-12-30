@@ -1,6 +1,6 @@
 /**
  * Editor intelligence that an evaluator can provide for the code in the editor: where a name is
- * used, where it is declared, and the scope that it is in.
+ * used, where it is declared, the scope that it is in, and what to say about it on hover.
  *
  * The protocol is shaped after the Language Server Protocol and does not depend on the editor that
  * shows the code: a position is 0-based (`line`, `character`), as in LSP, not the 1-based row and
@@ -21,7 +21,15 @@ export interface AnalysisRange {
 }
 
 /** The requests that an evaluator can answer. */
-export type AnalysisRequestKind = "occurrences" | "definition" | "scope";
+export type AnalysisRequestKind = "occurrences" | "definition" | "scope" | "hover";
+
+/** What to show for the name at a position. */
+export interface AnalysisHover {
+  /** The range of the name that the documentation is about. */
+  range: AnalysisRange;
+  /** The documentation, as HTML, like the `docHTML` of an autocomplete entry. */
+  docHTML: string;
+}
 
 /**
  * Which requests an evaluator answers. A host asks only those that it has been told of: an
@@ -70,6 +78,15 @@ export interface AnalysisDefinitionResponse {
   range: AnalysisRange | null;
 }
 
+/** The answer to a `hover` request. */
+export interface AnalysisHoverResponse {
+  type: "response";
+  requestId: number;
+  kind: "hover";
+  /** `null` if there is nothing to show at the position. */
+  hover: AnalysisHover | null;
+}
+
 /** The evaluator could not answer (its analysis failed, for example on code that does not parse). */
 export interface AnalysisErrorResponse {
   type: "error";
@@ -78,7 +95,10 @@ export interface AnalysisErrorResponse {
 }
 
 export type AnalysisResponse =
-  AnalysisRangesResponse | AnalysisDefinitionResponse | AnalysisErrorResponse;
+  | AnalysisRangesResponse
+  | AnalysisDefinitionResponse
+  | AnalysisHoverResponse
+  | AnalysisErrorResponse;
 
 export type AnalysisMessage =
   AnalysisCapabilitiesRequest | AnalysisCapabilitiesResponse | AnalysisRequest | AnalysisResponse;
