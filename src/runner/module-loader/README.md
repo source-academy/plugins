@@ -43,4 +43,4 @@ context.nativeStorage.loadedModules[moduleName] = Object.fromEntries(
 ## Further reading
 - For the shared protocol types and IDs, see [`@sourceacademy/common-module-loader`](https://github.com/source-academy/plugins/tree/main/src/common/module-loader)
 - For the host-side plugin that accepts the module directory URL, see [`@sourceacademy/web-module-loader`](https://github.com/source-academy/plugins/tree/main/src/web/module-loader)
-- The [plugins wiki](https://github.com/source-academy/plugins/wiki) covers how Conductor plugins communicate
+- The [plugin development guide](https://github.com/source-academy/plugins/blob/main/docs/development.md) covers how Conductor plugins communicate

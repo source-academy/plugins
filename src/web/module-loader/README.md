@@ -64,4 +64,4 @@ const tabLocation = ModuleLoaderWebPlugin.instance.getModuleTabLocation(tabName)
 ## Further reading
 - For the shared protocol types and IDs, see [`@sourceacademy/common-module-loader`](https://github.com/source-academy/plugins/tree/main/src/common/module-loader)
 - For the runner-side plugin that sends snapshots, see [`@sourceacademy/runner-module-loader`](https://github.com/source-academy/plugins/tree/main/src/runner/module-loader)
-- The [plugins wiki](https://github.com/source-academy/plugins/wiki) covers how Conductor plugins communicate
+- The [plugin development guide](https://github.com/source-academy/plugins/blob/main/docs/development.md) covers how Conductor plugins communicate

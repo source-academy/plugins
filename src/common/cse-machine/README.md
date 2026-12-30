@@ -120,4 +120,4 @@ A host can lend web plugins its CSE machine visualization, passed as the third c
 ## Further reading
 - To send snapshots from an evaluator, use [`@sourceacademy/runner-cse-machine`](https://github.com/source-academy/plugins/tree/main/src/runner/cse-machine)
 - To receive snapshots in a host app, use [`@sourceacademy/web-cse-machine`](https://github.com/source-academy/plugins/tree/main/src/web/cse-machine)
-- The [plugins wiki](https://github.com/source-academy/plugins/wiki) covers how Conductor plugins communicate
+- The [plugin development guide](https://github.com/source-academy/plugins/blob/main/docs/development.md) covers how Conductor plugins communicate

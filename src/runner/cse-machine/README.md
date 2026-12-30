@@ -57,4 +57,4 @@ For a full example of how to serialize a language's control/stash/environment in
 ## Further reading
 - For the shared protocol types and IDs, see [`@sourceacademy/common-cse-machine`](https://github.com/source-academy/plugins/tree/main/src/common/cse-machine)
 - For the host-side plugin that renders snapshots, see [`@sourceacademy/web-cse-machine`](https://github.com/source-academy/plugins/tree/main/src/web/cse-machine)
-- The [plugins wiki](https://github.com/source-academy/plugins/wiki) covers how Conductor plugins communicate
+- The [plugin development guide](https://github.com/source-academy/plugins/blob/main/docs/development.md) covers how Conductor plugins communicate
