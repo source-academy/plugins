@@ -35,7 +35,4 @@ previous step) work while the focus is on it.
 
 ## Not done yet
 
-The frontend still draws its own CSE machine tab and does not load this plugin (it skips the id, so
-that a user does not get two tabs); the switch is source-academy/frontend#4587. The diagram does not
-follow the frontend's green-screen mode (plugins#194, "green-screen mode"). `CseSnapshotAdapter`,
-which turns snapshots into js-slang-shaped objects for the renderer, is still in the library.
+The diagram does not follow the frontend's green-screen mode (plugins#194, "green-screen mode"). `CseSnapshotAdapter`, which turns snapshots into js-slang-shaped objects for the renderer, is still in the library.
