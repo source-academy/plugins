@@ -1,6 +1,6 @@
 {
   "name": "@sourceacademy/common-editor-commands",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "packageManager": "yarn@4.19.0",
   "description": "The common types of the Source Academy editor commands",
   "scripts": {

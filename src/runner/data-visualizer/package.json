@@ -1,6 +1,6 @@
 {
   "name": "@sourceacademy/runner-data-visualizer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packageManager": "yarn@4.19.0",
   "description": "Language-agnostic runner plugin for the Source Academy data visualizer",
   "scripts": {

@@ -20,8 +20,8 @@
   },
   "peerDependencies": {
     "@blueprintjs/core": ">=5",
-    "@sourceacademy/common-cse-machine": ">=0.6.2",
-    "@sourceacademy/common-tabs": ">=0.2.0",
+    "@sourceacademy/common-cse-machine": ">=0.6.3",
+    "@sourceacademy/common-tabs": ">=0.2.2",
     "@sourceacademy/conductor": "^1.0.0",
     "konva": ">=9",
     "react": ">=18",

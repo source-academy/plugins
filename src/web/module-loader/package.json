@@ -1,6 +1,6 @@
 {
   "name": "@sourceacademy/web-module-loader",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packageManager": "yarn@4.19.0",
   "description": "The web plugin for the module loader in Source Academy",
   "scripts": {

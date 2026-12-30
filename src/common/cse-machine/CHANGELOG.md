@@ -1,5 +1,13 @@
 # @sourceacademy/common-cse-machine
 
+## 0.6.3
+
+### Patch Changes
+
+- 7cf8c3f: Say in `package.json` where each package's source is (`repository`).
+- 288d2b8: The README links to the plugin development guide.
+- b3c3da3: Leave the tests out of the published `dist`.
+
 ## 0.6.2
 
 ### Patch Changes

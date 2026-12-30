@@ -1,6 +1,6 @@
 {
   "name": "@sourceacademy/common-cse-machine",
-  "version": "0.6.2",
+  "version": "0.6.3",
   "packageManager": "yarn@4.19.0",
   "description": "Shared protocol/types for the Source Academy CSE machine plugin pair",
   "scripts": {

@@ -1,5 +1,14 @@
 # @sourceacademy/runner-editor-commands
 
+## 0.1.1
+
+### Patch Changes
+
+- 7cf8c3f: Say in `package.json` where each package's source is (`repository`).
+- Updated dependencies [7cf8c3f]
+- Updated dependencies [b3c3da3]
+  - @sourceacademy/common-editor-commands@0.0.3
+
 ## 0.1.0
 
 ### Minor Changes
