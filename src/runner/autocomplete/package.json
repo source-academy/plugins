@@ -1,6 +1,6 @@
 {
   "name": "@sourceacademy/runner-autocomplete",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packageManager": "yarn@4.19.0",
   "description": "The runner plugin for the Conductor autocomplete framework",
   "scripts": {
@@ -28,7 +28,7 @@
     "@sourceacademy/conductor": "^1.0.0"
   },
   "dependencies": {
-    "@sourceacademy/common-autocomplete": "^0.0.3"
+    "@sourceacademy/common-autocomplete": "^0.0.4"
   },
   "devDependencies": {
     "@rollup/plugin-node-resolve": "^16.0.3",

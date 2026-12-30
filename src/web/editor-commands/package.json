@@ -1,6 +1,6 @@
 {
   "name": "@sourceacademy/web-editor-commands",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packageManager": "yarn@4.19.0",
   "description": "The web plugin for the Source Academy editor commands",
   "scripts": {
@@ -28,7 +28,7 @@
     "@sourceacademy/conductor": "^1.0.0"
   },
   "dependencies": {
-    "@sourceacademy/common-editor-commands": "^0.0.2"
+    "@sourceacademy/common-editor-commands": "^0.0.3"
   },
   "devDependencies": {
     "@rollup/plugin-commonjs": "^29.0.3",

@@ -1,5 +1,16 @@
 # @sourceacademy/web-autocomplete
 
+## 0.1.1
+
+### Patch Changes
+
+- 48bdfef: An evaluator can provide documentation on hover: a runner defines `hover`, and the web plugin asks for it with `hover`, over the analysis channel.
+- 7cf8c3f: Say in `package.json` where each package's source is (`repository`).
+- b3c3da3: Leave the tests out of the published `dist`.
+- Updated dependencies [48bdfef]
+- Updated dependencies [7cf8c3f]
+  - @sourceacademy/common-autocomplete@0.0.4
+
 ## 0.1.0
 
 ### Minor Changes

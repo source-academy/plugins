@@ -1,5 +1,12 @@
 # @sourceacademy/common-autocomplete
 
+## 0.0.4
+
+### Patch Changes
+
+- 48bdfef: An evaluator can provide documentation on hover: a runner defines `hover`, and the web plugin asks for it with `hover`, over the analysis channel.
+- 7cf8c3f: Say in `package.json` where each package's source is (`repository`).
+
 ## 0.0.3
 
 ### Patch Changes

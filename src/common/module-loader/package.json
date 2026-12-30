@@ -1,6 +1,6 @@
 {
   "name": "@sourceacademy/common-module-loader",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "packageManager": "yarn@4.19.0",
   "description": "The common types for loading modules in Source Academy",
   "scripts": {

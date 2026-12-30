@@ -1,5 +1,19 @@
 # @sourceacademy/runner-e-stepper
 
+## 0.1.1
+
+### Patch Changes
+
+- 7cf8c3f: Say in `package.json` where each package's source is (`repository`).
+- 590a7fe: Remove the unused Jest setup.
+- b3c3da3: Leave the tests out of the published `dist`.
+- Updated dependencies [7cf8c3f]
+- Updated dependencies [590a7fe]
+- Updated dependencies [b3c3da3]
+  - @sourceacademy/common-e-stepper@0.1.3
+  - @sourceacademy/common-stepper@0.1.2
+  - @sourceacademy/runner-stepper@0.2.1
+
 ## 0.1.0
 
 ### Minor Changes

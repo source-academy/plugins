@@ -1732,7 +1732,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@sourceacademy/common-autocomplete@npm:^0.0.3, @sourceacademy/common-autocomplete@workspace:src/common/autocomplete":
+"@sourceacademy/common-autocomplete@npm:^0.0.4, @sourceacademy/common-autocomplete@workspace:src/common/autocomplete":
   version: 0.0.0-use.local
   resolution: "@sourceacademy/common-autocomplete@workspace:src/common/autocomplete"
   dependencies:
@@ -1787,12 +1787,12 @@ __metadata:
     tslib: "npm:^2.8.1"
     typescript: "npm:^6.0.3"
   peerDependencies:
-    "@sourceacademy/common-cse-machine": ">=0.6.2"
-    "@sourceacademy/common-stepper": ">=0.1.1"
+    "@sourceacademy/common-cse-machine": ">=0.6.3"
+    "@sourceacademy/common-stepper": ">=0.1.2"
   languageName: unknown
   linkType: soft
 
-"@sourceacademy/common-editor-commands@npm:^0.0.2, @sourceacademy/common-editor-commands@workspace:src/common/editor-commands":
+"@sourceacademy/common-editor-commands@npm:^0.0.3, @sourceacademy/common-editor-commands@workspace:src/common/editor-commands":
   version: 0.0.0-use.local
   resolution: "@sourceacademy/common-editor-commands@workspace:src/common/editor-commands"
   dependencies:
@@ -1900,7 +1900,7 @@ __metadata:
     "@rollup/plugin-node-resolve": "npm:^16.0.3"
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
-    "@sourceacademy/common-autocomplete": "npm:^0.0.3"
+    "@sourceacademy/common-autocomplete": "npm:^0.0.4"
     "@sourceacademy/conductor": "npm:^1.0.0"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
@@ -1926,7 +1926,7 @@ __metadata:
     typescript: "npm:^6.0.3"
     vitest: "npm:^5.0.0"
   peerDependencies:
-    "@sourceacademy/common-cse-machine": ">=0.6.2"
+    "@sourceacademy/common-cse-machine": ">=0.6.3"
     "@sourceacademy/conductor": ^1.0.0
   languageName: unknown
   linkType: soft
@@ -1964,9 +1964,9 @@ __metadata:
     typescript: "npm:^6.0.3"
   peerDependencies:
     "@sourceacademy/common-e-stepper": ">=0.0.0"
-    "@sourceacademy/common-stepper": ">=0.1.1"
+    "@sourceacademy/common-stepper": ">=0.1.2"
     "@sourceacademy/conductor": ^1.0.0
-    "@sourceacademy/runner-stepper": ">=0.2.0"
+    "@sourceacademy/runner-stepper": ">=0.2.1"
   languageName: unknown
   linkType: soft
 
@@ -1977,7 +1977,7 @@ __metadata:
     "@rollup/plugin-node-resolve": "npm:^16.0.3"
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
-    "@sourceacademy/common-editor-commands": "npm:^0.0.2"
+    "@sourceacademy/common-editor-commands": "npm:^0.0.3"
     "@sourceacademy/conductor": "npm:^1.0.0"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
@@ -2051,7 +2051,7 @@ __metadata:
     "@rollup/plugin-node-resolve": "npm:^16.0.3"
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
-    "@sourceacademy/common-autocomplete": "npm:^0.0.3"
+    "@sourceacademy/common-autocomplete": "npm:^0.0.4"
     "@sourceacademy/conductor": "npm:^1.0.0"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
@@ -2093,8 +2093,8 @@ __metadata:
     vitest: "npm:^5.0.0"
   peerDependencies:
     "@blueprintjs/core": ">=5"
-    "@sourceacademy/common-cse-machine": ">=0.6.2"
-    "@sourceacademy/common-tabs": ">=0.2.0"
+    "@sourceacademy/common-cse-machine": ">=0.6.3"
+    "@sourceacademy/common-tabs": ">=0.2.2"
     "@sourceacademy/conductor": ^1.0.0
     konva: ">=9"
     react: ">=18"
@@ -2181,7 +2181,7 @@ __metadata:
     "@rollup/plugin-node-resolve": "npm:^16.0.3"
     "@rollup/plugin-terser": "npm:^1.0.0"
     "@rollup/plugin-typescript": "npm:^12.3.0"
-    "@sourceacademy/common-editor-commands": "npm:^0.0.2"
+    "@sourceacademy/common-editor-commands": "npm:^0.0.3"
     "@sourceacademy/conductor": "npm:^1.0.0"
     rollup: "npm:^4.60.2"
     tslib: "npm:^2.8.1"
@@ -2293,7 +2293,7 @@ __metadata:
     typescript: "npm:^6.0.3"
     vitest: "npm:^4.1.9"
   peerDependencies:
-    "@sourceacademy/common-tabs": ^0.2.1
+    "@sourceacademy/common-tabs": ^0.2.2
     "@sourceacademy/conductor": ^1.0.0
     react: ^19
     react-dom: ^19

@@ -1,6 +1,6 @@
 {
   "name": "@sourceacademy/common-autocomplete",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "packageManager": "yarn@4.19.0",
   "description": "The common types of the Conductor autocomplete framework",
   "scripts": {

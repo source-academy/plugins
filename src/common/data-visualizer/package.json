@@ -1,6 +1,6 @@
 {
   "name": "@sourceacademy/common-data-visualizer",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "packageManager": "yarn@4.19.0",
   "description": "Shared, language-agnostic protocol for the Source Academy data visualizer plugin pair",
   "scripts": {

@@ -1,5 +1,17 @@
 # @sourceacademy/runner-cse-machine
 
+## 4.0.1
+
+### Patch Changes
+
+- 7cf8c3f: Say in `package.json` where each package's source is (`repository`).
+- 288d2b8: The README links to the plugin development guide.
+- b3c3da3: Leave the tests out of the published `dist`.
+- Updated dependencies [7cf8c3f]
+- Updated dependencies [288d2b8]
+- Updated dependencies [b3c3da3]
+  - @sourceacademy/common-cse-machine@0.6.3
+
 ## 4.0.0
 
 ### Major Changes

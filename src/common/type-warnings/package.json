@@ -1,6 +1,6 @@
 {
   "name": "@sourceacademy/common-type-warnings",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "packageManager": "yarn@4.19.0",
   "description": "The channel, the ids and the messages of the type warnings that a runner sends to an editor",
   "scripts": {

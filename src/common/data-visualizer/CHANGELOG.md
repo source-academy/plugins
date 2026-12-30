@@ -1,5 +1,13 @@
 # @sourceacademy/common-data-visualizer
 
+## 0.0.4
+
+### Patch Changes
+
+- 7cf8c3f: Say in `package.json` where each package's source is (`repository`).
+- 590a7fe: Remove the unused Jest setup.
+- b3c3da3: Leave the tests out of the published `dist`.
+
 ## 0.0.3
 
 ### Patch Changes
